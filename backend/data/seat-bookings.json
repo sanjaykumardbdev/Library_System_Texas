@@ -6991,4 +6991,31 @@
   "startTime" : "10:00",
   "durationHours" : 1,
   "status" : "ACTIVE"
+}, {
+  "bookingId" : 778,
+  "memberId" : 21,
+  "seatId" : 6,
+  "branchId" : 1,
+  "date" : "2026-12-09",
+  "startTime" : "19:00",
+  "durationHours" : 2,
+  "status" : "ACTIVE"
+}, {
+  "bookingId" : 779,
+  "memberId" : 21,
+  "seatId" : 144,
+  "branchId" : 3,
+  "date" : "2026-12-25",
+  "startTime" : "09:00",
+  "durationHours" : 2,
+  "status" : "ACTIVE"
+}, {
+  "bookingId" : 780,
+  "memberId" : 21,
+  "seatId" : 158,
+  "branchId" : 3,
+  "date" : "2026-12-25",
+  "startTime" : "09:00",
+  "durationHours" : 2,
+  "status" : "ACTIVE"
 } ]
