@@ -77,6 +77,13 @@ export const api = {
     }),
   markCopyLost: (copyId) => request(`/api/copies/${copyId}/lost`, { method: 'POST' }),
   markCopyStolen: (copyId) => request(`/api/copies/${copyId}/stolen`, { method: 'POST' }),
+  // Phase 6: admin login — checked on the server (POST /api/admin/login).
+  // Wrong username or password comes back 401 with a message.
+  adminLogin: (username, password) =>
+    request('/api/admin/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password }),
+    }),
   getFinance: () => request('/api/admin/finance'),
   getSuperAdmin: () => request('/api/admin/super-admin'),
   // Phase 5: monthly collections by branch; per-branch top books/members.

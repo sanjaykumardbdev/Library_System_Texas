@@ -8,6 +8,29 @@ function todayStr() {
   return new Date().toISOString().slice(0, 10)
 }
 
+// Phase 6: "now" on the member's own clock (local date + time). The seat
+// date picker defaults to the UTC date (todayStr), but a start time is
+// "in the past" when it is at or before the local time right now.
+function localTodayStr() {
+  const n = new Date()
+  const p = (x) => String(x).padStart(2, '0')
+  return `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`
+}
+
+function nowMinutes() {
+  const n = new Date()
+  return n.getHours() * 60 + n.getMinutes()
+}
+
+function nowLabel() {
+  const n = new Date()
+  const p = (x) => String(x).padStart(2, '0')
+  return `${p(n.getHours())}:${p(n.getMinutes())}`
+}
+
+// Books per page on My Library (Phase 6).
+const PAGE_SIZE = 10
+
 function mondayOf(dateStr) {
   const d = new Date(dateStr + 'T12:00:00')
   const day = d.getDay() === 0 ? 7 : d.getDay() // Mon=1..Sun=7
@@ -25,6 +48,8 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
   const [authorId, setAuthorId] = useState('')
+  // Phase 6: My Library shows PAGE_SIZE books per page.
+  const [page, setPage] = useState(1)
   const [availability, setAvailability] = useState({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -82,6 +107,7 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
   useEffect(() => {
     setLoading(true)
     setError('')
+    setPage(1) // Phase 6: back to page 1 when the member or branch changes.
     Promise.all([loadBooks('', '', '', branch.branchId), loadMine(), loadBranchBookings(branch.branchId)])
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
@@ -92,11 +118,25 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
     setSeatForm((f) => ({ ...f, branchId: branch.branchId }))
   }, [branch.branchId])
 
+  // Phase 6: if the chosen date is today and the chosen start time has
+  // since passed, move the form to the next start time that is still ahead.
+  useEffect(() => {
+    setSeatForm((f) => {
+      if (f.date === localTodayStr() && toMinutes(f.startTime) <= nowMinutes()) {
+        const next = START_TIMES.find((t) => toMinutes(t) > nowMinutes())
+        return next ? { ...f, startTime: next, seatId: '' } : f
+      }
+      return f
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seatForm.date])
+
   async function onSearch(e) {
     e.preventDefault()
     setError('')
     try {
       await loadBooks(search, category, authorId, branch.branchId)
+      setPage(1) // Phase 6: a new search starts on page 1.
     } catch (err) {
       setError(err.message)
     }
@@ -192,10 +232,29 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
       .reduce((sum, b) => sum + b.durationHours, 0)
   }
 
+  // Phase 6: a slot is in the past when its date is before today, or it is
+  // today and its start time is at or before the current time.
+  function isPastStart(date, startTime) {
+    const today = localTodayStr()
+    if (date < today) return true
+    if (date !== today) return false
+    return toMinutes(startTime) <= nowMinutes()
+  }
+
   async function onBookSeat(e) {
     e.preventDefault()
     setError('')
     setNotice('')
+    // Phase 6: never book a slot that has already started. The backend
+    // checks this too — this message is the friendly first stop.
+    if (isPastStart(seatForm.date, seatForm.startTime)) {
+      setError(
+        seatForm.date === localTodayStr()
+          ? `That start time has already passed today (it is now ${nowLabel()}) — pick a later start time.`
+          : `Cannot book a seat in the past: ${seatForm.date}.`,
+      )
+      return
+    }
     try {
       const booking = await api.bookSeat(
         member.memberId,
@@ -230,6 +289,23 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
   const available = freeSeats()
   const weekHours = computerHoursThisWeek()
   const issuedLoans = myLoans.filter((l) => l.status === 'ISSUED')
+
+  // Phase 6: My Library shows PAGE_SIZE books per page. The page resets
+  // to 1 on a new search or a branch change (see above) and clamps when
+  // the filtered list shrinks.
+  const pageCount = Math.max(1, Math.ceil(books.length / PAGE_SIZE))
+  const safePage = Math.min(page, pageCount)
+  const pageBooks = books.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
+  const firstOnPage = books.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1
+  const lastOnPage = Math.min(safePage * PAGE_SIZE, books.length)
+
+  // Phase 6: for today's date, start times at or before now are not
+  // offered in the time dropdowns (the guard in onBookSeat still applies
+  // if the clock moves past the chosen time while the page is open).
+  const startTimesForForm =
+    seatForm.date === localTodayStr()
+      ? START_TIMES.filter((t) => toMinutes(t) > nowMinutes())
+      : START_TIMES
 
   return (
     <section>
@@ -437,6 +513,7 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
             setSearch('')
             setCategory('')
             setAuthorId('')
+            setPage(1) // Phase 6: clearing the search starts on page 1.
             loadBooks('', '', '', branch.branchId)
           }}
         >
@@ -446,21 +523,22 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
       {loading ? (
         <p>Loading books…</p>
       ) : (
-        <table className="member-books-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Title</th>
-              <th>Category</th>
-              <th>Author</th>
-              <th>Copies</th>
-              <th>Free here</th>
-              <th></th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {books.map((b) => (
+        <>
+          <table className="member-books-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Copies</th>
+                <th>Free here</th>
+                <th></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {pageBooks.map((b) => (
               <tr key={b.bookId}>
                 <td>{b.bookId}</td>
                 <td>{b.title}</td>
@@ -484,26 +562,36 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
             ))}
           </tbody>
         </table>
-      )}
-
-      {copies && (
-        <div className="panel">
-          <h3>Copies of “{copiesFor}”</h3>
-          <p>
-            {copies.filter((c) => c.status === 'AVAILABLE' && c.branchId === branch.branchId).length} of{' '}
-            {copies.filter((c) => c.branchId === branch.branchId).length} available at {branch.branchName}.
-          </p>
-          <ul>
-            {copies.map((c) => (
-              <li key={c.copyId}>
-                Copy #{c.copyId} — {branchName(c.branchId)} — {c.status}
-              </li>
-            ))}
-          </ul>
-          <button type="button" onClick={() => setCopies(null)}>
-            Close
-          </button>
-        </div>
+          {/* Phase 6: 10 books per page, with Prev / Next + page numbers. */}
+          {books.length > 0 && (
+            <div className="pagination" role="navigation" aria-label="Book pages">
+              <span>
+                Showing {firstOnPage}–{lastOnPage} of {books.length} books
+              </span>
+              <button type="button" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>
+                ← Prev
+              </button>
+              {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className={n === safePage ? 'page active' : 'page'}
+                  aria-current={n === safePage ? 'page' : undefined}
+                  onClick={() => setPage(n)}
+                >
+                  {n}
+                </button>
+              ))}
+              <button
+                type="button"
+                disabled={safePage >= pageCount}
+                onClick={() => setPage(safePage + 1)}
+              >
+                Next →
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       <div className="panel">
@@ -531,7 +619,7 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
             <input
               type="date"
               value={seatForm.date}
-              min={todayStr()}
+              min={localTodayStr()}
               onChange={(e) => setSeatForm({ ...seatForm, date: e.target.value, seatId: '' })}
               required
             />
@@ -542,7 +630,7 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
               value={seatForm.startTime}
               onChange={(e) => setSeatForm({ ...seatForm, startTime: e.target.value, seatId: '' })}
             >
-              {START_TIMES.map((t) => (
+              {startTimesForForm.map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>
@@ -583,7 +671,7 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
             <input
               type="date"
               value={seatForm.date}
-              min={todayStr()}
+              min={localTodayStr()}
               onChange={(e) => setSeatForm({ ...seatForm, date: e.target.value, seatId: '' })}
               required
             />
@@ -604,11 +692,14 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
               value={seatForm.startTime}
               onChange={(e) => setSeatForm({ ...seatForm, startTime: e.target.value, seatId: '' })}
             >
-              {START_TIMES.map((t) => (
+              {startTimesForForm.map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>
           </label>
+          {startTimesForForm.length === 0 && seatForm.date === localTodayStr() && (
+            <p className="hint">All start times for today have passed — pick a later date.</p>
+          )}
           {seatForm.type === 'COMPUTER' && (
             <p className="hint">Computer use this week: {weekHours} / 3 hours (max 3 hours per week).</p>
           )}
@@ -651,6 +742,27 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
           )}
         </div>
       </div>
+
+      {copies && (
+        <div className="panel">
+          <h3>Copies of “{copiesFor}”</h3>
+          <p>
+            {copies.filter((c) => c.status === 'AVAILABLE' && c.branchId === branch.branchId).length} of{' '}
+            {copies.filter((c) => c.branchId === branch.branchId).length} available at {branch.branchName}.
+          </p>
+          <ul>
+            {copies.map((c) => (
+              <li key={c.copyId}>
+                Copy #{c.copyId} — {branchName(c.branchId)} — {c.status}
+              </li>
+            ))}
+          </ul>
+          <button type="button" onClick={() => setCopies(null)}>
+            Close
+          </button>
+        </div>
+      )}
+
     </section>
   )
 }

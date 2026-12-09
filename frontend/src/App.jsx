@@ -26,7 +26,10 @@ export default function App() {
   const [backendUp, setBackendUp] = useState(null)
   const [members, setMembers] = useState([])
   const [branches, setBranches] = useState([])
-  const [session, setSession] = useState(null) // { member, branch }
+  // Session (Phase 6): a member login is { role: 'member', member, branch };
+  // an admin login is { role: 'admin', username }. The Admin Overview tab
+  // exists only for admin sessions — members never see it.
+  const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -51,8 +54,15 @@ export default function App() {
   const lendingBranches = branches.filter((b) => b.lending !== false)
 
   function onLogin(member, branch) {
-    setSession({ member, branch })
+    setSession({ role: 'member', member, branch })
     setTab('mine')
+  }
+
+  // Admin login (Phase 6): the admin lands on Admin Overview. Admins do
+  // not borrow books, so My Library shows them a note instead (see below).
+  function onAdminLogin(username) {
+    setSession({ role: 'admin', username })
+    setTab('overview')
   }
 
   function onSwitchBranch(branchId) {
@@ -64,6 +74,11 @@ export default function App() {
     setSession(null)
     setTab('mine')
   }
+
+  // Only the Admin Overview tab is gated (Phase 6): every other tab keeps
+  // the visibility it always had.
+  const visibleTabs =
+    session?.role === 'admin' ? TABS : TABS.filter((t) => t.id !== 'overview')
 
   return (
     <div className="app">
@@ -91,18 +106,26 @@ export default function App() {
       ) : error ? (
         <p className="error">{error}</p>
       ) : !session ? (
-        <LoginPage members={members} branches={lendingBranches} onLogin={onLogin} />
+        <LoginPage members={members} branches={lendingBranches} onLogin={onLogin} onAdminLogin={onAdminLogin} />
       ) : (
         <>
           <p className="session">
-            Logged in as <strong>{session.member.fullName}</strong> at{' '}
-            <strong>{session.branch.branchName}</strong> —{' '}
+            {session.role === 'admin' ? (
+              <>
+                Logged in as <strong>Admin ({session.username})</strong> —{' '}
+              </>
+            ) : (
+              <>
+                Logged in as <strong>{session.member.fullName}</strong> at{' '}
+                <strong>{session.branch.branchName}</strong> —{' '}
+              </>
+            )}
             <button type="button" className="link" onClick={onLogout}>
               Log out
             </button>
           </p>
           <nav className="tabs">
-            {TABS.map((t) => (
+            {visibleTabs.map((t) => (
               <button key={t.id} className={tab === t.id ? 'tab active' : 'tab'} onClick={() => setTab(t.id)}>
                 {t.label}
               </button>
@@ -110,21 +133,36 @@ export default function App() {
           </nav>
 
           <main>
-            {tab === 'mine' && (
-              <MemberPage
-                member={session.member}
-                branch={session.branch}
-                branches={lendingBranches}
-                onSwitchBranch={onSwitchBranch}
-              />
-            )}
-            {tab === 'overview' && <AdminOverviewPage branches={branches} />}
+            {tab === 'mine' &&
+              (session.role === 'admin' ? (
+                <section className="panel">
+                  <h2>My library</h2>
+                  <p>
+                    You are logged in as admin. Admins do not borrow books or book seats — log
+                    out and log in as a member to use My Library.
+                  </p>
+                </section>
+              ) : (
+                <MemberPage
+                  member={session.member}
+                  branch={session.branch}
+                  branches={lendingBranches}
+                  onSwitchBranch={onSwitchBranch}
+                />
+              ))}
+            {tab === 'overview' && session.role === 'admin' && <AdminOverviewPage branches={branches} />}
             {tab === 'endofday' && <EndOfDayPage />}
-            {tab === 'books' && <BooksPage branches={lendingBranches} currentBranch={session.branch} />}
+            {tab === 'books' && session.role === 'member' && (
+              <BooksPage branches={lendingBranches} currentBranch={session.branch} />
+            )}
+            {tab === 'books' && session.role === 'admin' && <BooksPage branches={lendingBranches} />}
             {tab === 'authors' && <AuthorsPage />}
             {tab === 'publishers' && <PublishersPage />}
             {tab === 'members' && <MembersPage />}
-            {tab === 'loans' && <LoansPage branches={lendingBranches} currentBranch={session.branch} />}
+            {tab === 'loans' && session.role === 'member' && (
+              <LoansPage branches={lendingBranches} currentBranch={session.branch} />
+            )}
+            {tab === 'loans' && session.role === 'admin' && <LoansPage branches={lendingBranches} />}
           </main>
         </>
       )}

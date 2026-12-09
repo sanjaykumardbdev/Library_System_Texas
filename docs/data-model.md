@@ -64,6 +64,27 @@ the loans/copies/bookings, do not treat it as source data.
   computed from `book-copies.json`, `loans.json` and `wallets.json` —
   Phase 5 adds no new JSON file and no new Oracle table.
 
+## Phase 6 notes
+
+- **Admin login:** the admin username + password live in
+  `backend/src/main/resources/application.properties`
+  (`app.admin-username` / `app.admin-password`, default `admin` /
+  `admin123`) — NOT in any JSON data file, so the test-data generator
+  never rewrites them, and NOT in the Oracle migration: when the data
+  moves to Oracle, the admin login stays a config value (or moves to a
+  proper users table then — a new piece of work, not part of this
+  migration). The backend checks the password on `POST /api/admin/login`
+  and returns 401 on a wrong one; the frontend only shows the Admin
+  Overview tab after a successful login. There is no session stored
+  anywhere — the login lives in the browser's memory until logout.
+- **Pagination:** 10 books per page on My Library is a display rule in
+  the frontend only — the backend still returns the full filtered list,
+  so no data shape changes.
+- **No past-time bookings:** `bookSeat` rejects a booking whose date +
+  start time is at or before the server's current moment (400). In
+  Oracle this is the same check against `SEAT_BOOKINGS` + the server
+  clock — no new column needed.
+
 ## Where the seam is
 
 ```text

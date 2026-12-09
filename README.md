@@ -19,9 +19,9 @@ that repo's `Lib_dbo/10_sample_data.sql`, converted into JSON.
 
 | Screen | What you can do |
 | --- | --- |
-| Login | Pick your member name and the branch you are at, then Log in. No password yet — that comes later. The branch you pick becomes your current branch. |
-| My Library | Browse books, see copies at your branch, Borrow (7-day loan); your loans with due dates and fines, Return at any branch; book a reading seat (2 hours) or a computer seat (1 hour, max 3 hours per week); your seat bookings, Cancel |
-| Admin Overview | Every member with the books they have taken, each due date and fine; all seat bookings. **Phase 4:** three sub-tabs — Overview (as before), Finance, Super Admin |
+| Login | Two ways in. **Member:** pick your member name and the branch you are at, then Log in — no password. The branch you pick becomes your current branch. **Admin:** username + password (default `admin` / `admin123`) — only an admin login sees the Admin Overview tab. |
+| My Library | Browse books — **10 per page** — see copies at your branch, Borrow (7-day loan); your loans with due dates and fines, Return at any branch; **below the books, the seat map and seat booking** (book a reading seat, 2 hours, or a computer seat, 1 hour, max 3 hours per week); your seat bookings in the sidebar, Cancel |
+| Admin Overview | **Admin login only (Phase 6)** — members never see this tab. Every member with the books they have taken, each due date and fine; all seat bookings. **Phase 4:** three sub-tabs — Overview (as before), Finance, Super Admin |
 | End of Day | Pick a date and see that day's report (returns, copies lost, collections per branch, member usage, totals); "Run end-of-day report" generates today's report now |
 | Books | Search by title / category / ISBN, see author, publisher and copy count, view copies, add a book, issue a book to a member at a branch; mark a copy lost or stolen |
 | Authors | List, add |
@@ -81,9 +81,9 @@ Super Admin shows, for EACH of the five lending branches, the wallet
 balance, how many copies are reported LOST and how many are reported
 STOLEN. Copies have distinct LOST and STOLEN statuses (admin can mark a
 copy lost or stolen from the Books → Copies panel; neither can be
-borrowed again). Super Admin is a tab in the admin view, not a separate
-login — the app still has no passwords or roles, so that part is a view
-only for now.
+borrowed again). Super Admin is a tab in the admin view. Since Phase 6
+the admin view opens only after an admin login (username + password) —
+members never see the Admin Overview tab at all.
 
 **Current numbers (from the data, Dec 9, 2026):** wallet grand total
 **$938** across 631 fined returns — Irving $214, Ranchview $175,
@@ -147,6 +147,53 @@ fines ledger.
 Branch comparison shows, side by side for each branch, the **5 most
 borrowed books** and the **5 most active members** (by loans borrowed at
 that branch), derived from `loans.json`.
+
+## What it does (Phase 6 — 10-per-page My Library, seat map below books, admin login, no past-time bookings)
+
+**My Library, 10 books per page:** the book list on My Library shows **10
+books on one page**, with Prev / Next buttons and page numbers underneath
+("Showing 1–10 of 50 books"). The page resets to 1 on a new search, when
+the search is cleared, and when the member switches branch. The search
+filters (title, category, author) still apply first — paging works on the
+filtered list.
+
+**Seat map + booking below the books:** on My Library the **seat map** and
+the **Book a seat form** sit directly underneath the books table, so a
+member sees books first, then seats, on the same page. The **sidebar**
+("My seat bookings", next to the booking form) is unchanged — a seat you
+book shows up there right away, with Cancel, exactly as before.
+
+**Admin login (the one password in the app):** the login screen now has
+two modes, **Member** and **Admin**. Member login is unchanged — pick a
+member name and a branch, no password. Admin login asks for a username and
+a password; the default is **`admin` / `admin123`**. The password is
+checked **on the server** (`POST /api/admin/login`, credentials in
+`backend/src/main/resources/application.properties` —
+`app.admin-username` / `app.admin-password` — change them there in that
+one place and restart the backend). A wrong username or password gets a
+401 and opens nothing. **After an admin login the Admin Overview tab
+appears** (Overview / Finance / Super Admin as before) and the admin
+lands on it. **After a member login the Admin Overview tab does not
+appear at all** — members never see it. No other tab changed: Books,
+Authors, Publishers, Members, Loans and End of Day keep the visibility
+they always had. Admins do not borrow books, so My Library shows an admin
+a short note instead of the member page. This is a learning-app login,
+not real security — anyone who can read the config file knows the
+password, and there is no lockout or session expiry (logging out clears
+it).
+
+**No booking in the past:** a seat or computer slot whose start is at or
+before the current moment can never be booked — for **today's date** the
+start time must be **later than the current time** (for example, at
+10:30 you can no longer book today at 9:00 or 10:00, only 11:00 and
+later). Booking a past date was already blocked; this closes the
+same-day gap. It is enforced in **both** places: the My Library form
+only offers start times still ahead today (and refuses a past start
+with a clear message if the clock moves past the chosen time), and the
+backend rejects it with a 400 error (`LibraryService.bookSeat` compares
+the chosen date + start time against the server's current date and
+time). It applies to reading seats (2 hours) and computer seats
+(1 hour) alike. The standalone preview enforces the same rule.
 
 ## Phase 3 — test transactions, end-of-day batch, daily 4 AM run
 
@@ -308,6 +355,8 @@ library-system-texas/
 │   ├── verify-phase3.mjs           # checks wallets, finance, super admin, central branch, look
 │   ├── verify-phase5.mjs           # checks Phase 5: search, seat map, renewal, wallet,
 │   │                               # monthly finance, comparison, chart, print
+│   ├── verify-phase6.mjs           # checks Phase 6: 10-per-page, seat map below books,
+│   │                               # admin login, no past-time bookings
 │   ├── render-eod-report.mjs       # renders the end-of-day HTML report from daily-reports.json
 │   └── build-standalone-preview.mjs # rebuilds the compact one-screen preview HTML
 ```
@@ -315,7 +364,8 @@ library-system-texas/
 ## Run it (Windows)
 
 You need: Java 17+ and Maven 3.9+ for the backend, Node 20+ for the frontend.
-No Oracle, no database, no password anywhere.
+No Oracle, no database. Members log in with no password; the admin login is
+`admin` / `admin123` (change it in `backend/src/main/resources/application.properties`).
 
 **1. Backend** — open PowerShell in the `backend` folder:
 
@@ -363,6 +413,7 @@ reading seat for 2 hours. Open `backend/data/loans.json` and
 | POST | `/api/loans/issue` `{"memberId":1,"bookId":2,"branchId":1}` | Issue a book at a branch (7-day loan) |
 | POST | `/api/loans/{id}/return` `{"returnBranchId":2}` | Return a loan at any branch (copy moves there) |
 | POST | `/api/loans/{id}/renew` | Renew a loan once, +7 days (blocked if already renewed or another member is waiting) |
+| POST | `/api/admin/login` `{"username":"admin","password":"admin123"}` | Admin login — 200 { username, role } or 401 on a wrong username or password |
 | GET | `/api/admin/member-summary` | Every member: books taken, due dates, fines |
 | GET | `/api/admin/daily-reports` | Dates with a saved end-of-day report |
 | GET | `/api/admin/daily-reports/totals` | One day's totals per saved report (borrowed-vs-returned chart) |
@@ -391,6 +442,7 @@ node tools/verify-v2.mjs
 node tools/verify-phase2.mjs
 node tools/verify-phase3.mjs
 node tools/verify-phase5.mjs
+node tools/verify-phase6.mjs
 ```
 
 (The Java backend cannot be compiled on a machine without Java/Maven —

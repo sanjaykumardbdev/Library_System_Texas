@@ -67,11 +67,22 @@ const shim = `
    later of the due date and today), blocked when another member is
    waiting (no AVAILABLE copy of that book and another member has it
    out); edit-book copy top-up/removal; member wallet / monthly finance /
-   branch comparison derived from wallets.json + loans.json. */
+   branch comparison derived from wallets.json + loans.json.
+   Phase 6 rules mirrored too: admin login (admin / admin123, 401 on a
+   wrong password); a seat/computer slot whose start is at or before the
+   current time can never be booked (local date + time). */
 (function () {
   var DB = window.__LIB_PREVIEW_DATA;
   var origFetch = window.fetch.bind(window);
   function today() { return new Date().toISOString().slice(0, 10); }
+  // Phase 6: "today" and "now" on the viewer's own clock, matching the
+  // frontend's past-time rule (the backend uses server local time).
+  function localToday() {
+    var n = new Date();
+    var p = function (x) { return String(x).padStart(2, '0'); };
+    return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate());
+  }
+  function nowMinutesLocal() { var n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
   function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
   function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
   function daysBetween(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000); }
@@ -327,6 +338,14 @@ const shim = `
         }
       }
 
+      // Phase 6: admin login — same default as the backend (admin / admin123).
+      // A wrong username or password gets a 401 and opens nothing.
+      if (parts[1] === 'admin' && parts[2] === 'login' && method === 'POST') {
+        if (body && body.username === 'admin' && body.password === 'admin123')
+          return Promise.resolve(json({ username: 'admin', role: 'ADMIN' }));
+        return Promise.resolve(err('Wrong admin username or password.', 401));
+      }
+
       if (parts[1] === 'admin' && parts[2] === 'member-summary' && method === 'GET') {
         var summary = DB.members.map(function (m) {
           var issued = DB.loans.filter(function (l) { return l.memberId === m.memberId && l.status === 'ISSUED'; });
@@ -513,6 +532,9 @@ const shim = `
           var seat = DB.seats.find(function (s) { return s.seatId === Number(body.seatId); });
           if (!seat) return Promise.resolve(err('Seat not found', 404));
           if (!body.date || body.date < today()) return Promise.resolve(err('Cannot book a seat in the past', 400));
+          // Phase 6: for today's date the start time must be later than now.
+          if (body.date === localToday() && toMinutes(body.startTime) <= nowMinutesLocal())
+            return Promise.resolve(err('Cannot book a seat in the past: that time has already passed today', 400));
           var duration = seat.type === 'COMPUTER' ? 1 : 2;
           var start = toMinutes(body.startTime);
           var end = start + duration * 60;
@@ -570,7 +592,7 @@ window.__LIB_PREVIEW_DATA = ${JSON.stringify(data)};
 ${shim}
 </head>
 <body>
-<div style="background:#eef3f7;color:#1f4e79;font-size:11px;line-height:1.4;padding:6px 10px;font-family:system-ui,sans-serif">Compact preview (Phase 5) — warm library look, Finance tab with branch wallets ($938 collected to date), Super Admin view, plus Phase 5: search by category/author, free-copy counts, edit books, seat map, one-time loan renewal, member wallet, monthly finance, branch comparison, borrowed-vs-returned chart and a print button on the daily report. Log in as one of the first 8 members, pick a branch, borrow books with the Borrow button (7-day loans, $1/day fine), book seats, and open the End of Day tab for the 31 daily reports (Nov 9–Dec 9). First 8 of 50 books, first 8 of 20 members. Add-book / Issue / Seat-booking forms are hidden here; the full app on Windows has them. Lost copies show in red on the admin Books tab (Mark lost / Mark stolen). Changes here don't save.</div>
+<div style="background:#eef3f7;color:#1f4e79;font-size:11px;line-height:1.4;padding:6px 10px;font-family:system-ui,sans-serif">Compact preview (Phase 6) — My Library now shows 10 books per page, the seat map and seat booking sit right below the books, the Admin Overview needs an admin login (admin / admin123) and is hidden from members, and a seat can no longer be booked for a time that has already passed today. Log in as one of the first 8 members, pick a branch, borrow books with the Borrow button (7-day loans, $1/day fine), book seats, and open the End of Day tab for the 31 daily reports (Nov 9–Dec 9). First 8 of 50 books, first 8 of 20 members. Add-book / Issue / Seat-booking forms are hidden here; the full app on Windows has them. Lost copies show in red on the admin Books tab (Mark lost / Mark stolen). Changes here don't save.</div>
 <div id="root"></div>
 <script type="module">
 ${js}

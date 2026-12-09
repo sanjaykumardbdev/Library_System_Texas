@@ -235,6 +235,26 @@ select {
   color: #2d6a4f;
 }
 
+/* Phase 6: My Library pagination (10 books per page). */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 4px;
+}
+
+.pagination span {
+  margin-right: 8px;
+  color: #6b4f2a;
+}
+
+.pagination button.page.active {
+  background: #7b4b2a;
+  color: #fff;
+  border-color: #7b4b2a;
+}
+
 .error {
   background: #f6d5d2;
   color: #9b2226;
