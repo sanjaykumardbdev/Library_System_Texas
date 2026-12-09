@@ -3,6 +3,7 @@ package com.librarytexas.controller;
 import com.librarytexas.model.Loan;
 import com.librarytexas.model.Member;
 import com.librarytexas.model.MemberWallet;
+import com.librarytexas.model.SeatBooking;
 import com.librarytexas.service.LibraryService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -47,6 +48,16 @@ public class MemberController {
     @GetMapping("/{memberId}/wallet")
     public MemberWallet memberWallet(@PathVariable int memberId) {
         return service.memberWallet(memberId);
+    }
+
+    /**
+     * One member's seat bookings (Phase 6, continued): oldest first by
+     * date/time, every status — the admin member-details view splits
+     * them into present (active, today or later) and past history.
+     */
+    @GetMapping("/{memberId}/seat-bookings")
+    public List<SeatBooking> listMemberSeatBookings(@PathVariable int memberId) {
+        return service.listMemberSeatBookings(memberId);
     }
 
     /** Add a member. Body: fullName, memberType (STUDENT/PROFESSIONAL), email, phone. */

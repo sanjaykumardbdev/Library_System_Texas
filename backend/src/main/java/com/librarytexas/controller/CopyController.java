@@ -2,10 +2,13 @@ package com.librarytexas.controller;
 
 import com.librarytexas.model.BookCopy;
 import com.librarytexas.service.LibraryService;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 /** Copy actions (Phase 3: lost; Phase 4: stolen). */
 @RestController
@@ -16,6 +19,15 @@ public class CopyController {
 
     public CopyController(LibraryService service) {
         this.service = service;
+    }
+
+    /**
+     * All physical copies (Phase 6, continued): the admin member-details
+     * view resolves each loan's copy to its book title from this list.
+     */
+    @GetMapping
+    public List<BookCopy> listCopies() {
+        return service.listAllCopies();
     }
 
     /**

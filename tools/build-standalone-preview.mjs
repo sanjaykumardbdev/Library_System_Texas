@@ -5,6 +5,7 @@
 // fetch() shim that answers /api/* from in-memory data (login, branches,
 // member loans, fines, seats, seat bookings all work in memory; changes
 // do NOT save). The preview is compact: first 8 books / 8 members only,
+// plus the newest member (so a just-added member can log in here too),
 // ISBN + Year columns hidden, Add/Issue/Seat-booking forms hidden.
 import { execSync } from 'node:child_process';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -30,6 +31,8 @@ const data = {};
 for (const f of ['authors', 'publishers', 'branches', 'members', 'books', 'book-copies', 'loans', 'seats', 'seat-bookings', 'daily-reports', 'wallets']) {
   data[f] = JSON.parse(readFileSync(join(dataDir, `${f}.json`), 'utf8'));
 }
+const memberCount = data.members.length;
+const newestMember = data.members.slice().sort((a, b) => b.memberId - a.memberId)[0];
 
 const compactCss = `
 /* Compact one-screen preview: tight spacing, narrow columns hidden,
@@ -163,8 +166,33 @@ const shim = `
       if (parts[1] === 'health' && method === 'GET')
         return Promise.resolve(json({ status: 'UP', storage: 'json-files (preview)', data: 'embedded sample data' }));
 
-      if (parts[1] === 'branches' && method === 'GET')
+      if (parts[1] === 'branches' && method === 'GET') {
+        // GET /api/branches/{id}/seat-availability?date=YYYY-MM-DD
+        // (Phase 6, continued) — whole-day rule: a seat is free for the
+        // date if it has no ACTIVE booking on that date.
+        if (parts.length === 4 && parts[3] === 'seat-availability') {
+          var avBranchId = Number(parts[2]);
+          var avBranch = DB.branches.find(function (b) { return b.branchId === avBranchId; });
+          if (!avBranch) return Promise.resolve(err('Branch not found', 404));
+          var avDate = q.date || today();
+          var avAtBranch = DB.seats.filter(function (s) { return s.branchId === avBranchId; });
+          var avBooked = {};
+          DB['seat-bookings'].forEach(function (b) {
+            if (b.status === 'ACTIVE' && b.date === avDate) avBooked[b.seatId] = true;
+          });
+          var avReading = avAtBranch.filter(function (s) { return s.type !== 'COMPUTER'; });
+          var avComputer = avAtBranch.filter(function (s) { return s.type === 'COMPUTER'; });
+          var avReadingBooked = avReading.filter(function (s) { return avBooked[s.seatId]; }).map(function (s) { return s.seatId; });
+          var avComputerBooked = avComputer.filter(function (s) { return avBooked[s.seatId]; }).map(function (s) { return s.seatId; });
+          return Promise.resolve(json({
+            branchId: avBranchId, branchName: avBranch.branchName, date: avDate,
+            readingTotal: avReading.length, readingAvailable: avReading.length - avReadingBooked.length,
+            computerTotal: avComputer.length, computerAvailable: avComputer.length - avComputerBooked.length,
+            readingBookedSeatIds: avReadingBooked, computerBookedSeatIds: avComputerBooked,
+          }));
+        }
         return Promise.resolve(json(DB.branches));
+      }
 
       if (parts[1] === 'books') {
         if (parts.length === 2 && method === 'GET') {
@@ -245,7 +273,14 @@ const shim = `
         }
       }
       if (parts[1] === 'members') {
-        if (parts.length === 2 && method === 'GET') return Promise.resolve(json(DB.members.slice(0, 8)));
+        if (parts.length === 2 && method === 'GET') {
+          // Compact preview: first 8 members, plus the newest member so a
+          // just-added member can log in and be checked here.
+          var mlist = DB.members.slice(0, 8);
+          var newest = DB.members.slice().sort(function (a, b) { return b.memberId - a.memberId; })[0];
+          if (newest && !mlist.some(function (m) { return m.memberId === newest.memberId; })) mlist = mlist.concat([newest]);
+          return Promise.resolve(json(mlist));
+        }
         if (parts.length === 2 && method === 'POST') {
           var nm = Object.assign({}, body, { memberId: nextId(DB.members, 'memberId'), joinDate: today(), status: 'ACTIVE' });
           DB.members.push(nm); return Promise.resolve(json(nm));
@@ -254,6 +289,17 @@ const shim = `
         if (parts.length === 4 && parts[3] === 'loans' && method === 'GET') {
           var mid = Number(parts[2]);
           return Promise.resolve(json(DB.loans.filter(function (l) { return l.memberId === mid; }).map(withFine)));
+        }
+        // GET /api/members/{id}/seat-bookings (Phase 6, continued) — one
+        // member's seat bookings, oldest first by date/time.
+        if (parts.length === 4 && parts[3] === 'seat-bookings' && method === 'GET') {
+          var sbMid = Number(parts[2]);
+          var sb = DB['seat-bookings'].filter(function (b) { return b.memberId === sbMid; })
+            .sort(function (a, b) {
+              if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+              return a.startTime < b.startTime ? -1 : 1;
+            });
+          return Promise.resolve(json(sb));
         }
         // GET /api/members/{id}/wallet (Phase 5) — fines paid + fines due.
         if (parts.length === 4 && parts[3] === 'wallet' && method === 'GET') {
@@ -483,6 +529,11 @@ const shim = `
         return Promise.resolve(json({ branches: compRows }));
       }
 
+      // GET /api/copies (Phase 6, continued) — all physical copies, so
+      // the admin member-details view can resolve a loan's copy to its book.
+      if (parts[1] === 'copies' && parts.length === 2 && method === 'GET')
+        return Promise.resolve(json(DB['book-copies']));
+
       if (parts[1] === 'copies' && parts.length === 4 && parts[3] === 'lost' && method === 'POST') {
         var lostCopy = DB['book-copies'].find(function (c) { return c.copyId === Number(parts[2]); });
         if (!lostCopy) return Promise.resolve(err('Copy not found', 404));
@@ -592,7 +643,7 @@ window.__LIB_PREVIEW_DATA = ${JSON.stringify(data)};
 ${shim}
 </head>
 <body>
-<div style="background:#eef3f7;color:#1f4e79;font-size:11px;line-height:1.4;padding:6px 10px;font-family:system-ui,sans-serif">Compact preview (Phase 6) — My Library now shows 10 books per page, the seat map and seat booking sit right below the books, the Admin Overview needs an admin login (admin / admin123) and is hidden from members, and a seat can no longer be booked for a time that has already passed today. Log in as one of the first 8 members, pick a branch, borrow books with the Borrow button (7-day loans, $1/day fine), book seats, and open the End of Day tab for the 31 daily reports (Nov 9–Dec 9). First 8 of 50 books, first 8 of 20 members. Add-book / Issue / Seat-booking forms are hidden here; the full app on Windows has them. Lost copies show in red on the admin Books tab (Mark lost / Mark stolen). Changes here don't save.</div>
+<div style="background:#eef3f7;color:#1f4e79;font-size:11px;line-height:1.4;padding:6px 10px;font-family:system-ui,sans-serif">Compact preview (Phase 6) — My Library now shows 10 books per page, the seat map and seat booking sit right below the books, the Admin Overview needs an admin login (admin / admin123) and is hidden from members, and a seat can no longer be booked for a time that has already passed today. Log in as one of the first 8 members — or as the newest member, ${newestMember.fullName} — pick a branch, borrow books with the Borrow button (7-day loans, $1/day fine), book seats, and open the End of Day tab for the 31 daily reports (Nov 9–Dec 9). First 8 of 50 books, first 8 of ${memberCount} members plus the newest member. Admin Overview now also has Member Details (pick a member, see their loans, fines and seat bookings) and Branch Seats (seats free per branch per day). Add-book / Issue / Seat-booking forms are hidden here; the full app on Windows has them. Lost copies show in red on the admin Books tab (Mark lost / Mark stolen). Changes here don't save.</div>
 <div id="root"></div>
 <script type="module">
 ${js}

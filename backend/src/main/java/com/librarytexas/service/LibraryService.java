@@ -768,6 +768,57 @@ public class LibraryService {
                 .collect(Collectors.toList());
     }
 
+    /** All physical copies (Phase 6, continued): the admin member-details view resolves a loan's copy to its book title. */
+    public List<BookCopy> listAllCopies() {
+        return repository.findAllBookCopies();
+    }
+
+    /** One member's seat bookings (Phase 6, continued), oldest first by date/time. */
+    public List<SeatBooking> listMemberSeatBookings(int memberId) {
+        getMember(memberId); // 404 if the member does not exist
+        return listSeatBookings(memberId, null);
+    }
+
+    /**
+     * Seat availability for one branch on one date (Phase 6, continued).
+     * Rule: a seat is available for the date if it has NO ACTIVE booking
+     * on that date — the whole day, not one time slot.
+     */
+    public SeatAvailability seatAvailability(int branchId, LocalDate date) {
+        Branch branch = getBranch(branchId); // 404 if the branch does not exist
+        LocalDate day = date == null ? LocalDate.now() : date;
+        List<Seat> atBranch = repository.findAllSeats().stream()
+                .filter(s -> s.getBranchId() == branchId)
+                .collect(Collectors.toList());
+        java.util.Set<Integer> booked = repository.findAllSeatBookings().stream()
+                .filter(b -> "ACTIVE".equalsIgnoreCase(b.getStatus()))
+                .filter(b -> b.getDate().equals(day))
+                .map(SeatBooking::getSeatId)
+                .collect(Collectors.toSet());
+        List<Integer> readingBooked = new ArrayList<>();
+        List<Integer> computerBooked = new ArrayList<>();
+        int readingTotal = 0;
+        int computerTotal = 0;
+        for (Seat seat : atBranch) {
+            boolean isComputer = "COMPUTER".equalsIgnoreCase(seat.getType());
+            if (isComputer) {
+                computerTotal++;
+                if (booked.contains(seat.getSeatId())) {
+                    computerBooked.add(seat.getSeatId());
+                }
+            } else {
+                readingTotal++;
+                if (booked.contains(seat.getSeatId())) {
+                    readingBooked.add(seat.getSeatId());
+                }
+            }
+        }
+        return new SeatAvailability(branch.getBranchId(), branch.getBranchName(), day,
+                readingTotal, readingTotal - readingBooked.size(),
+                computerTotal, computerTotal - computerBooked.size(),
+                readingBooked, computerBooked);
+    }
+
     /** Seat bookings, optionally filtered by member and/or branch. */
     public List<SeatBooking> listSeatBookings(Integer memberId, Integer branchId) {
         return repository.findAllSeatBookings().stream()
