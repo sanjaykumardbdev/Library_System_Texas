@@ -5,7 +5,7 @@
 // fetch() shim that answers /api/* from in-memory data (login, branches,
 // member loans, fines, seats, seat bookings all work in memory; changes
 // do NOT save). The preview is compact: first 8 books / 8 members only,
-// plus the newest member (so a just-added member can log in here too),
+// plus the newest member and any book with a copy currently out on loan,
 // ISBN + Year columns hidden, Add/Issue/Seat-booking forms hidden.
 import { execSync } from 'node:child_process';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -205,7 +205,19 @@ const shim = `
           }
           if (q.category) list = list.filter(function (b) { return b.category === q.category; });
           if (q.authorId) list = list.filter(function (b) { return b.authorId === Number(q.authorId); });
-          return Promise.resolve(json(list.slice(0, 8)));
+          var page = list.slice(0, 8);
+          // Unfiltered list only: also include any book with a copy
+          // currently out on loan. The admin member-details view resolves
+          // loan titles from this list, and a member's books may sit
+          // beyond the first 8 (member 21's are books 6, 8, 9, 14, 18).
+          if (!q.search && !q.category && !q.authorId) {
+            var outBookIds = {};
+            DB['book-copies'].forEach(function (c) { if (c.status === 'ISSUED') outBookIds[c.bookId] = true; });
+            DB.books.forEach(function (b) {
+              if (outBookIds[b.bookId] && !page.some(function (m) { return m.bookId === b.bookId; })) page.push(b);
+            });
+          }
+          return Promise.resolve(json(page));
         }
         if (parts.length === 3 && parts[2] === 'availability' && method === 'GET') {
           var ab = q.branchId ? Number(q.branchId) : null;
@@ -643,7 +655,7 @@ window.__LIB_PREVIEW_DATA = ${JSON.stringify(data)};
 ${shim}
 </head>
 <body>
-<div style="background:#eef3f7;color:#1f4e79;font-size:11px;line-height:1.4;padding:6px 10px;font-family:system-ui,sans-serif">Compact preview (Phase 6) — My Library now shows 10 books per page, the seat map and seat booking sit right below the books, the Admin Overview needs an admin login (admin / admin123) and is hidden from members, and a seat can no longer be booked for a time that has already passed today. Log in as one of the first 8 members — or as the newest member, ${newestMember.fullName} — pick a branch, borrow books with the Borrow button (7-day loans, $1/day fine), book seats, and open the End of Day tab for the 31 daily reports (Nov 9–Dec 9). First 8 of 50 books, first 8 of ${memberCount} members plus the newest member. Admin Overview now also has Member Details (pick a member, see their loans, fines and seat bookings) and Branch Seats (seats free per branch per day). Add-book / Issue / Seat-booking forms are hidden here; the full app on Windows has them. Lost copies show in red on the admin Books tab (Mark lost / Mark stolen). Changes here don't save.</div>
+<div style="background:#eef3f7;color:#1f4e79;font-size:11px;line-height:1.4;padding:6px 10px;font-family:system-ui,sans-serif">Compact preview (Phase 6) — My Library now shows 10 books per page, the seat map and seat booking sit right below the books, the Admin Overview needs an admin login (admin / admin123) and is hidden from members, and a seat can no longer be booked for a time that has already passed today. Log in as one of the first 8 members — or as the newest member, ${newestMember.fullName} — pick a branch, borrow books with the Borrow button (7-day loans, $1/day fine), book seats, and open the End of Day tab for the 31 daily reports (Nov 9–Dec 9). First 8 of 50 books (plus books currently out on loan, so member details show their titles), first 8 of ${memberCount} members plus the newest member. Admin Overview now also has Member Details (pick a member, see their loans, fines and seat bookings) and Branch Seats (seats free per branch per day). Add-book / Issue / Seat-booking forms are hidden here; the full app on Windows has them. Lost copies show in red on the admin Books tab (Mark lost / Mark stolen). Changes here don't save.</div>
 <div id="root"></div>
 <script type="module">
 ${js}

@@ -138,7 +138,7 @@ export default function BooksPage({ branches = [], currentBranch = null }) {
   async function showCopies(book) {
     setCopiesFor(book.title)
     try {
-      setCopies(await api.listCopies(book.bookId))
+      setCopies(await api.listCopiesForBook(book.bookId))
     } catch (err) {
       setError(err.message)
     }
@@ -154,7 +154,7 @@ export default function BooksPage({ branches = [], currentBranch = null }) {
       const lost = await api.markCopyLost(copy.copyId)
       setNotice(`Copy #${lost.copyId} marked LOST on ${lost.lostDate}.`)
       // Refresh the copies panel from the server.
-      setCopies(await api.listCopies(copy.bookId))
+      setCopies(await api.listCopiesForBook(copy.bookId))
     } catch (err) {
       setError(err.message)
     }
@@ -170,7 +170,7 @@ export default function BooksPage({ branches = [], currentBranch = null }) {
       const stolen = await api.markCopyStolen(copy.copyId)
       setNotice(`Copy #${stolen.copyId} marked STOLEN on ${stolen.stolenDate}.`)
       // Refresh the copies panel from the server.
-      setCopies(await api.listCopies(copy.bookId))
+      setCopies(await api.listCopiesForBook(copy.bookId))
     } catch (err) {
       setError(err.message)
     }

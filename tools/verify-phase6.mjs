@@ -205,6 +205,70 @@ check('api.js: getBranchSeatAvailability calls /api/branches/{id}/seat-availabil
 check('api.js: listCopies calls /api/copies',
   apiJs.includes("listCopies: () => request('/api/copies')"));
 
+// --- Regression: duplicate listCopies key (Dec 9, 2026) ----------------------
+// api.js once defined listCopies twice; the later key (per-book copies) won,
+// so MemberDetailsView's api.listCopies() built /api/books/undefined/copies
+// and Spring failed converting "undefined" to int — the detail page showed
+// 0 books and the error banner. The per-book fetcher is now listCopiesForBook.
+const listCopiesKeys = (apiJs.match(/^\s*listCopies:/gm) || []).length;
+check('REGRESSION api.js: exactly ONE listCopies: key (no duplicate to shadow /api/copies)',
+  listCopiesKeys === 1, `${listCopiesKeys} listCopies: keys`);
+check('REGRESSION api.js: listCopiesForBook exists and calls /api/books/${bookId}/copies',
+  apiJs.includes('listCopiesForBook: (bookId) => request(`/api/books/${bookId}/copies`)'));
+const booksPageSrc = readSrc('frontend/src/pages/BooksPage.jsx');
+const memberDetailsSrc = readSrc('frontend/src/pages/MemberDetailsView.jsx');
+check('REGRESSION: per-book callers use listCopiesForBook (BooksPage x3, MemberPage x1); no caller passes an argument to listCopies',
+  booksPageSrc.includes('api.listCopiesForBook(book.bookId)')
+    && booksPageSrc.includes('api.listCopiesForBook(copy.bookId)')
+    && memberPage.includes('api.listCopiesForBook(book.bookId)')
+    && !/api\.listCopies\([^)]/.test(booksPageSrc + memberPage + memberDetailsSrc)
+    && memberDetailsSrc.includes('api.listCopies()'));
+
+// Runtime proof: call the real api functions with a stubbed fetch and
+// capture the URLs they build — the bug built /api/books/undefined/copies.
+const builtUrls = [];
+globalThis.fetch = async (path) => {
+  builtUrls.push(typeof path === 'string' ? path : path.url);
+  return { ok: true, text: async () => '[]' };
+};
+const { api } = await import(join(root, 'frontend', 'src', 'api.js'));
+await api.listCopies();
+await api.listCopiesForBook(7);
+check('REGRESSION runtime: api.listCopies() builds /api/copies (not /api/books/undefined/copies)',
+  builtUrls[0] === '/api/copies', builtUrls[0]);
+check('REGRESSION runtime: api.listCopiesForBook(7) builds /api/books/7/copies',
+  builtUrls[1] === '/api/books/7/copies', builtUrls[1]);
+
+// --- Member 21 data path (the exact page that failed) ------------------------
+// Mirror what MemberDetailsView does with the real data files: loans +
+// seat bookings + wallet + books + copies for member 21, resolving each
+// loan's copy to a book title. If /api/copies returned the wrong thing (or
+// the request failed, as /api/books/undefined/copies did), titles come back
+// as "Copy #…" / "Book #…" instead of real titles.
+const members = load('members.json');
+const loans = load('loans.json');
+const seatBookings = load('seat-bookings.json');
+const copies = load('book-copies.json');
+const wallets = load('wallets.json');
+const m21 = members.find((m) => m.memberId === 21);
+const m21Issued = loans.filter((l) => l.memberId === 21 && l.status === 'ISSUED');
+const m21Titles = m21Issued.map((l) => {
+  const copy = copies.find((c) => c.copyId === l.copyId);
+  if (!copy) return null;
+  const book = books.find((b) => b.bookId === copy.bookId);
+  return book ? book.title : null;
+});
+check('REGRESSION member 21 data path: 5 ISSUED loans, all resolve to real book titles (no undefined copy/book)',
+  m21 && m21Issued.length === 5 && m21Titles.every((t) => typeof t === 'string' && t.length > 0),
+  m21Titles.join(' | '));
+const m21Bookings = seatBookings.filter((b) => b.memberId === 21);
+check('REGRESSION member 21 data path: 2 seat bookings load (both ACTIVE, today)',
+  m21Bookings.length === 2 && m21Bookings.every((b) => b.status === 'ACTIVE'),
+  m21Bookings.map((b) => `seat ${b.seatId} ${b.date} ${b.startTime}`).join('; '));
+check('REGRESSION member 21 data path: wallet loads (no fines paid yet — loans not overdue)',
+  wallets.filter((w) => w.memberId === 21).length === 0,
+  `${wallets.filter((w) => w.memberId === 21).length} wallet entries`);
+
 const overview = readSrc('frontend/src/pages/AdminOverviewPage.jsx');
 check('AdminOverviewPage: Member Details + Branch Seats sub-tabs exist',
   overview.includes("subTab === 'member'") && overview.includes("subTab === 'branchseats'")
@@ -275,6 +339,10 @@ check('preview shim: GET /api/branches/{id}/seat-availability computes the whole
 check('preview shim: GET /api/copies returns all book copies',
   shim.includes("parts[1] === 'copies' && parts.length === 2 && method === 'GET'")
     && shim.includes("json(DB['book-copies'])"));
+check('preview shim: books list returns first 8 books PLUS books with a copy currently ISSUED (member-detail titles resolve)',
+  shim.includes('var outBookIds = {};')
+    && shim.includes("c.status === 'ISSUED'")
+    && shim.includes('var page = list.slice(0, 8)'));
 check('preview shim banner mentions Member Details and Branch Seats',
   shim.includes('Member Details') && shim.includes('Branch Seats'));
 check('preview shim banner says Compact preview (Phase 6)',
