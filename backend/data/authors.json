@@ -1,0 +1,52 @@
+[
+  {
+    "authorId": 1,
+    "authorName": "Author 1",
+    "country": "Country 1"
+  },
+  {
+    "authorId": 2,
+    "authorName": "Author 2",
+    "country": "Country 2"
+  },
+  {
+    "authorId": 3,
+    "authorName": "Author 3",
+    "country": "Country 3"
+  },
+  {
+    "authorId": 4,
+    "authorName": "Author 4",
+    "country": "Country 4"
+  },
+  {
+    "authorId": 5,
+    "authorName": "Author 5",
+    "country": "Country 5"
+  },
+  {
+    "authorId": 6,
+    "authorName": "Author 6",
+    "country": "Country 6"
+  },
+  {
+    "authorId": 7,
+    "authorName": "Author 7",
+    "country": "Country 7"
+  },
+  {
+    "authorId": 8,
+    "authorName": "Author 8",
+    "country": "Country 8"
+  },
+  {
+    "authorId": 9,
+    "authorName": "Author 9",
+    "country": "Country 9"
+  },
+  {
+    "authorId": 10,
+    "authorName": "Author 10",
+    "country": "Country 10"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "branchId": 1,
+    "branchName": "Irving",
+    "location": "Irving, Texas",
+    "capacity": 70
+  },
+  {
+    "branchId": 2,
+    "branchName": "Ranchview",
+    "location": "Irving, Texas",
+    "capacity": 70
+  },
+  {
+    "branchId": 3,
+    "branchName": "MacArthur",
+    "location": "Irving, Texas",
+    "capacity": 70
+  },
+  {
+    "branchId": 4,
+    "branchName": "Louise Valley",
+    "location": "Irving, Texas",
+    "capacity": 70
+  },
+  {
+    "branchId": 5,
+    "branchName": "Central Park",
+    "location": "Irving, Texas",
+    "capacity": 70
+  },
+  {
+    "branchId": 6,
+    "branchName": "Central Library",
+    "location": "Irving, Texas (Central)",
+    "capacity": 0,
+    "central": true,
+    "lending": false
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "publisherId": 1,
+    "name": "Publisher 1",
+    "location": "City 1"
+  },
+  {
+    "publisherId": 2,
+    "name": "Publisher 2",
+    "location": "City 2"
+  },
+  {
+    "publisherId": 3,
+    "name": "Publisher 3",
+    "location": "City 3"
+  },
+  {
+    "publisherId": 4,
+    "name": "Publisher 4",
+    "location": "City 4"
+  },
+  {
+    "publisherId": 5,
+    "name": "Publisher 5",
+    "location": "City 5"
+  }
+]

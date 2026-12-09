@@ -1,0 +1,502 @@
+[
+  {
+    "bookId": 1,
+    "title": "Book Title 1",
+    "category": "SCIENCE",
+    "authorId": 1,
+    "publisherId": 1,
+    "isbn": "ISBN-1",
+    "publishYear": 2001,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 2,
+    "title": "Book Title 2",
+    "category": "FICTION",
+    "authorId": 2,
+    "publisherId": 2,
+    "isbn": "ISBN-2",
+    "publishYear": 2002,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 3,
+    "title": "Book Title 3",
+    "category": "MATH",
+    "authorId": 3,
+    "publisherId": 3,
+    "isbn": "ISBN-3",
+    "publishYear": 2003,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 4,
+    "title": "Book Title 4",
+    "category": "HISTORY",
+    "authorId": 4,
+    "publisherId": 4,
+    "isbn": "ISBN-4",
+    "publishYear": 2004,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 5,
+    "title": "Book Title 5",
+    "category": "TECH",
+    "authorId": 5,
+    "publisherId": 5,
+    "isbn": "ISBN-5",
+    "publishYear": 2005,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 6,
+    "title": "Book Title 6",
+    "category": "SCIENCE",
+    "authorId": 6,
+    "publisherId": 1,
+    "isbn": "ISBN-6",
+    "publishYear": 2006,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 7,
+    "title": "Book Title 7",
+    "category": "FICTION",
+    "authorId": 7,
+    "publisherId": 2,
+    "isbn": "ISBN-7",
+    "publishYear": 2007,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 8,
+    "title": "Book Title 8",
+    "category": "MATH",
+    "authorId": 8,
+    "publisherId": 3,
+    "isbn": "ISBN-8",
+    "publishYear": 2008,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 9,
+    "title": "Book Title 9",
+    "category": "HISTORY",
+    "authorId": 9,
+    "publisherId": 4,
+    "isbn": "ISBN-9",
+    "publishYear": 2009,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 10,
+    "title": "Book Title 10",
+    "category": "TECH",
+    "authorId": 10,
+    "publisherId": 5,
+    "isbn": "ISBN-10",
+    "publishYear": 2010,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 11,
+    "title": "Book Title 11",
+    "category": "SCIENCE",
+    "authorId": 1,
+    "publisherId": 1,
+    "isbn": "ISBN-11",
+    "publishYear": 2011,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 12,
+    "title": "Book Title 12",
+    "category": "FICTION",
+    "authorId": 2,
+    "publisherId": 2,
+    "isbn": "ISBN-12",
+    "publishYear": 2012,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 13,
+    "title": "Book Title 13",
+    "category": "MATH",
+    "authorId": 3,
+    "publisherId": 3,
+    "isbn": "ISBN-13",
+    "publishYear": 2013,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 14,
+    "title": "Book Title 14",
+    "category": "HISTORY",
+    "authorId": 4,
+    "publisherId": 4,
+    "isbn": "ISBN-14",
+    "publishYear": 2014,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 15,
+    "title": "Book Title 15",
+    "category": "TECH",
+    "authorId": 5,
+    "publisherId": 5,
+    "isbn": "ISBN-15",
+    "publishYear": 2015,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 16,
+    "title": "Book Title 16",
+    "category": "SCIENCE",
+    "authorId": 6,
+    "publisherId": 1,
+    "isbn": "ISBN-16",
+    "publishYear": 2016,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 17,
+    "title": "Book Title 17",
+    "category": "FICTION",
+    "authorId": 7,
+    "publisherId": 2,
+    "isbn": "ISBN-17",
+    "publishYear": 2017,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 18,
+    "title": "Book Title 18",
+    "category": "MATH",
+    "authorId": 8,
+    "publisherId": 3,
+    "isbn": "ISBN-18",
+    "publishYear": 2018,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 19,
+    "title": "Book Title 19",
+    "category": "HISTORY",
+    "authorId": 9,
+    "publisherId": 4,
+    "isbn": "ISBN-19",
+    "publishYear": 2019,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 20,
+    "title": "Book Title 20",
+    "category": "TECH",
+    "authorId": 10,
+    "publisherId": 5,
+    "isbn": "ISBN-20",
+    "publishYear": 2020,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 21,
+    "title": "Book Title 21",
+    "category": "SCIENCE",
+    "authorId": 1,
+    "publisherId": 1,
+    "isbn": "ISBN-21",
+    "publishYear": 2021,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 22,
+    "title": "Book Title 22",
+    "category": "FICTION",
+    "authorId": 2,
+    "publisherId": 2,
+    "isbn": "ISBN-22",
+    "publishYear": 2022,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 23,
+    "title": "Book Title 23",
+    "category": "MATH",
+    "authorId": 3,
+    "publisherId": 3,
+    "isbn": "ISBN-23",
+    "publishYear": 2023,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 24,
+    "title": "Book Title 24",
+    "category": "HISTORY",
+    "authorId": 4,
+    "publisherId": 4,
+    "isbn": "ISBN-24",
+    "publishYear": 2024,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 25,
+    "title": "Book Title 25",
+    "category": "TECH",
+    "authorId": 5,
+    "publisherId": 5,
+    "isbn": "ISBN-25",
+    "publishYear": 2000,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 26,
+    "title": "Book Title 26",
+    "category": "SCIENCE",
+    "authorId": 6,
+    "publisherId": 1,
+    "isbn": "ISBN-26",
+    "publishYear": 2001,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 27,
+    "title": "Book Title 27",
+    "category": "FICTION",
+    "authorId": 7,
+    "publisherId": 2,
+    "isbn": "ISBN-27",
+    "publishYear": 2002,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 28,
+    "title": "Book Title 28",
+    "category": "MATH",
+    "authorId": 8,
+    "publisherId": 3,
+    "isbn": "ISBN-28",
+    "publishYear": 2003,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 29,
+    "title": "Book Title 29",
+    "category": "HISTORY",
+    "authorId": 9,
+    "publisherId": 4,
+    "isbn": "ISBN-29",
+    "publishYear": 2004,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 30,
+    "title": "Book Title 30",
+    "category": "TECH",
+    "authorId": 10,
+    "publisherId": 5,
+    "isbn": "ISBN-30",
+    "publishYear": 2005,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 31,
+    "title": "Book Title 31",
+    "category": "SCIENCE",
+    "authorId": 1,
+    "publisherId": 1,
+    "isbn": "ISBN-31",
+    "publishYear": 2006,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 32,
+    "title": "Book Title 32",
+    "category": "FICTION",
+    "authorId": 2,
+    "publisherId": 2,
+    "isbn": "ISBN-32",
+    "publishYear": 2007,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 33,
+    "title": "Book Title 33",
+    "category": "MATH",
+    "authorId": 3,
+    "publisherId": 3,
+    "isbn": "ISBN-33",
+    "publishYear": 2008,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 34,
+    "title": "Book Title 34",
+    "category": "HISTORY",
+    "authorId": 4,
+    "publisherId": 4,
+    "isbn": "ISBN-34",
+    "publishYear": 2009,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 35,
+    "title": "Book Title 35",
+    "category": "TECH",
+    "authorId": 5,
+    "publisherId": 5,
+    "isbn": "ISBN-35",
+    "publishYear": 2010,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 36,
+    "title": "Book Title 36",
+    "category": "SCIENCE",
+    "authorId": 6,
+    "publisherId": 1,
+    "isbn": "ISBN-36",
+    "publishYear": 2011,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 37,
+    "title": "Book Title 37",
+    "category": "FICTION",
+    "authorId": 7,
+    "publisherId": 2,
+    "isbn": "ISBN-37",
+    "publishYear": 2012,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 38,
+    "title": "Book Title 38",
+    "category": "MATH",
+    "authorId": 8,
+    "publisherId": 3,
+    "isbn": "ISBN-38",
+    "publishYear": 2013,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 39,
+    "title": "Book Title 39",
+    "category": "HISTORY",
+    "authorId": 9,
+    "publisherId": 4,
+    "isbn": "ISBN-39",
+    "publishYear": 2014,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 40,
+    "title": "Book Title 40",
+    "category": "TECH",
+    "authorId": 10,
+    "publisherId": 5,
+    "isbn": "ISBN-40",
+    "publishYear": 2015,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 41,
+    "title": "Book Title 41",
+    "category": "SCIENCE",
+    "authorId": 1,
+    "publisherId": 1,
+    "isbn": "ISBN-41",
+    "publishYear": 2016,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 42,
+    "title": "Book Title 42",
+    "category": "FICTION",
+    "authorId": 2,
+    "publisherId": 2,
+    "isbn": "ISBN-42",
+    "publishYear": 2017,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 43,
+    "title": "Book Title 43",
+    "category": "MATH",
+    "authorId": 3,
+    "publisherId": 3,
+    "isbn": "ISBN-43",
+    "publishYear": 2018,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 44,
+    "title": "Book Title 44",
+    "category": "HISTORY",
+    "authorId": 4,
+    "publisherId": 4,
+    "isbn": "ISBN-44",
+    "publishYear": 2019,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 45,
+    "title": "Book Title 45",
+    "category": "TECH",
+    "authorId": 5,
+    "publisherId": 5,
+    "isbn": "ISBN-45",
+    "publishYear": 2020,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 46,
+    "title": "Book Title 46",
+    "category": "SCIENCE",
+    "authorId": 6,
+    "publisherId": 1,
+    "isbn": "ISBN-46",
+    "publishYear": 2021,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 47,
+    "title": "Book Title 47",
+    "category": "FICTION",
+    "authorId": 7,
+    "publisherId": 2,
+    "isbn": "ISBN-47",
+    "publishYear": 2022,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 48,
+    "title": "Book Title 48",
+    "category": "MATH",
+    "authorId": 8,
+    "publisherId": 3,
+    "isbn": "ISBN-48",
+    "publishYear": 2023,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 49,
+    "title": "Book Title 49",
+    "category": "HISTORY",
+    "authorId": 9,
+    "publisherId": 4,
+    "isbn": "ISBN-49",
+    "publishYear": 2024,
+    "totalCopies": 5
+  },
+  {
+    "bookId": 50,
+    "title": "Book Title 50",
+    "category": "TECH",
+    "authorId": 10,
+    "publisherId": 5,
+    "isbn": "ISBN-50",
+    "publishYear": 2000,
+    "totalCopies": 5
+  }
+]

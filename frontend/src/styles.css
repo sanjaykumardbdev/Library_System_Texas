@@ -1,0 +1,491 @@
+/* Library System Texas — warm library look (Phase 4).
+   Warm wood and paper tones, forest green + gold + wine accents, in
+   color throughout. The bookshelf strip below the header is pure CSS
+   (repeating gradients) — no external image anywhere. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f3e7d3;
+  color: #2b2118;
+}
+
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  margin: 0;
+  color: #6b3a1f;
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #6b5844;
+}
+
+/* Bookshelf motif: a row of book spines on a wooden shelf, drawn with
+   gradients only — no image file, no network request. */
+.bookshelf {
+  height: 36px;
+  margin-top: 12px;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, transparent 0 28px, #4a3226 28px 36px),
+    repeating-linear-gradient(
+      90deg,
+      #9b2226 0 14px,
+      #c98a2d 14px 28px,
+      #2d6a4f 28px 46px,
+      #335c81 46px 54px,
+      #6d597a 54px 70px,
+      #b08954 70px 80px,
+      #7f1d2d 80px 94px,
+      #177e70 94px 106px,
+      #8a5a2b 106px 118px
+    );
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(60, 40, 10, 0.25);
+}
+
+.badge {
+  background: #ead9bd;
+  color: #5a3e2b;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.badge.ok {
+  background: #d9e8c9;
+  color: #1b4332;
+}
+
+.badge.bad {
+  background: #f6d5d2;
+  color: #9b2226;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.tab {
+  border: 1px solid #d9c3a5;
+  background: #fffdf6;
+  color: #5a3e2b;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.tab.active {
+  background: #7b4b2a;
+  color: #fdf6e3;
+  border-color: #7b4b2a;
+}
+
+/* Smaller sub-tabs inside the admin page (Overview / Finance / Super Admin). */
+.subtabs {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+  flex-wrap: wrap;
+}
+
+.subtab {
+  border: 1px solid #d9c3a5;
+  background: #fffdf6;
+  color: #5a3e2b;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.subtab.active {
+  background: #2d6a4f;
+  color: #fdf6e3;
+  border-color: #2d6a4f;
+}
+
+h2 {
+  color: #5a3e2b;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffdf6;
+  margin: 12px 0;
+  box-shadow: 0 2px 8px rgba(60, 40, 10, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #ead9bd;
+  font-size: 14px;
+}
+
+th {
+  background: #5a3e2b;
+  color: #ffe8b3;
+}
+
+tr:nth-child(even) td {
+  background: #fdf3dd;
+}
+
+button {
+  background: #2d6a4f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button[type='button'] {
+  background: #8a6d4b;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  margin: 4px 0 10px;
+  border: 1px solid #d9c3a5;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fffdf6;
+  color: #2b2118;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.row input {
+  flex: 1;
+  margin: 0;
+}
+
+.row button {
+  white-space: nowrap;
+}
+
+.forms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .forms {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: #fffdf6;
+  border: 1px solid #e5d3b3;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: 0 2px 8px rgba(60, 40, 10, 0.1);
+}
+
+.panel h3 {
+  margin-top: 0;
+  color: #2d6a4f;
+}
+
+.error {
+  background: #f6d5d2;
+  color: #9b2226;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.notice {
+  background: #d9e8c9;
+  color: #1b4332;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.hint {
+  color: #6b5844;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px solid #d9c3a5;
+  color: #6b5844;
+  font-size: 13px;
+}
+
+.fine {
+  color: #9b2226;
+  font-weight: 600;
+}
+
+.lost {
+  color: #9b2226;
+  font-weight: 600;
+}
+
+.stolen {
+  color: #7f1d2d;
+  font-weight: 600;
+}
+
+.session {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.session button.link {
+  background: none;
+  color: #2d6a4f;
+  padding: 0;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.login {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  max-width: 420px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.login-card button[type='submit'] {
+  width: 100%;
+  margin-top: 6px;
+}
+
+code {
+  background: #ead9bd;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Finance / Super Admin summary cards (Phase 4). */
+.stat-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.stat-card {
+  background: #fffdf6;
+  border-top: 5px solid #2d6a4f;
+  border-radius: 10px;
+  padding: 12px 16px;
+  min-width: 140px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(60, 40, 10, 0.15);
+}
+
+.stat-card.gold {
+  border-top-color: #c98a2d;
+}
+
+.stat-card.wine {
+  border-top-color: #9b2226;
+}
+
+.stat-card .num {
+  font-size: 26px;
+  font-weight: bold;
+  color: #1b4332;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.stat-card .lbl {
+  font-size: 12px;
+  color: #6b5844;
+  margin-top: 2px;
+}
+
+td.num,
+th.num {
+  text-align: right;
+}
+
+/* Seat map (Phase 5): a grid of seat buttons — green free, red busy. */
+.seat-map h4 {
+  margin: 14px 0 6px;
+  color: #5a3e2b;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  margin: 4px 0 10px;
+}
+
+.seat {
+  padding: 6px 0;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.seat.free {
+  background: #d9e8c9;
+  color: #1b4332;
+  border-color: #2d6a4f;
+}
+
+.seat.free:hover {
+  background: #b7d9a0;
+}
+
+.seat.busy {
+  background: #f6d5d2;
+  color: #9b2226;
+  border-color: #9b2226;
+  cursor: not-allowed;
+}
+
+.seat-key {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.seat-key.free {
+  background: #d9e8c9;
+  color: #1b4332;
+}
+
+.seat-key.busy {
+  background: #f6d5d2;
+  color: #9b2226;
+}
+
+/* Borrowed-vs-returned chart (Phase 5): pure SVG bars, no library. */
+.chart-wrap {
+  background: #fffdf6;
+  border: 1px solid #e5d3b3;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  box-shadow: 0 2px 8px rgba(60, 40, 10, 0.1);
+}
+
+.chart {
+  display: block;
+}
+
+.chart-grid {
+  stroke: #ead9bd;
+  stroke-width: 1;
+}
+
+.chart-axis {
+  font-size: 11px;
+  fill: #6b5844;
+}
+
+.chart-bar.borrowed {
+  fill: #2d6a4f;
+}
+
+.chart-bar.returned {
+  fill: #7b4b2a;
+}
+
+.chart-key {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fdf6e3;
+}
+
+.chart-key.borrowed {
+  background: #2d6a4f;
+}
+
+.chart-key.returned {
+  background: #7b4b2a;
+}
+
+/* Print (Phase 5): the daily report prints clean — header, tabs, buttons
+   and forms are hidden, the report tables keep the library look. */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .header,
+  .bookshelf,
+  .tabs,
+  .subtabs,
+  .session,
+  .footer,
+  .row,
+  .forms,
+  .seat-map,
+  .chart-wrap {
+    display: none !important;
+  }
+
+  .app {
+    max-width: none;
+    padding: 0;
+  }
+
+  table {
+    box-shadow: none;
+  }
+}

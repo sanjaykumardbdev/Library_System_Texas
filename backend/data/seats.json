@@ -1,0 +1,2102 @@
+[
+  {
+    "seatId": 1,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-1"
+  },
+  {
+    "seatId": 2,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-2"
+  },
+  {
+    "seatId": 3,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-3"
+  },
+  {
+    "seatId": 4,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-4"
+  },
+  {
+    "seatId": 5,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-5"
+  },
+  {
+    "seatId": 6,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-6"
+  },
+  {
+    "seatId": 7,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-7"
+  },
+  {
+    "seatId": 8,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-8"
+  },
+  {
+    "seatId": 9,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-9"
+  },
+  {
+    "seatId": 10,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-10"
+  },
+  {
+    "seatId": 11,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-11"
+  },
+  {
+    "seatId": 12,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-12"
+  },
+  {
+    "seatId": 13,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-13"
+  },
+  {
+    "seatId": 14,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-14"
+  },
+  {
+    "seatId": 15,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-15"
+  },
+  {
+    "seatId": 16,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-16"
+  },
+  {
+    "seatId": 17,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-17"
+  },
+  {
+    "seatId": 18,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-18"
+  },
+  {
+    "seatId": 19,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-19"
+  },
+  {
+    "seatId": 20,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-20"
+  },
+  {
+    "seatId": 21,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-21"
+  },
+  {
+    "seatId": 22,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-22"
+  },
+  {
+    "seatId": 23,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-23"
+  },
+  {
+    "seatId": 24,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-24"
+  },
+  {
+    "seatId": 25,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-25"
+  },
+  {
+    "seatId": 26,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-26"
+  },
+  {
+    "seatId": 27,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-27"
+  },
+  {
+    "seatId": 28,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-28"
+  },
+  {
+    "seatId": 29,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-29"
+  },
+  {
+    "seatId": 30,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-30"
+  },
+  {
+    "seatId": 31,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-31"
+  },
+  {
+    "seatId": 32,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-32"
+  },
+  {
+    "seatId": 33,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-33"
+  },
+  {
+    "seatId": 34,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-34"
+  },
+  {
+    "seatId": 35,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-35"
+  },
+  {
+    "seatId": 36,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-36"
+  },
+  {
+    "seatId": 37,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-37"
+  },
+  {
+    "seatId": 38,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-38"
+  },
+  {
+    "seatId": 39,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-39"
+  },
+  {
+    "seatId": 40,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-40"
+  },
+  {
+    "seatId": 41,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-41"
+  },
+  {
+    "seatId": 42,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-42"
+  },
+  {
+    "seatId": 43,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-43"
+  },
+  {
+    "seatId": 44,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-44"
+  },
+  {
+    "seatId": 45,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-45"
+  },
+  {
+    "seatId": 46,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-46"
+  },
+  {
+    "seatId": 47,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-47"
+  },
+  {
+    "seatId": 48,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-48"
+  },
+  {
+    "seatId": 49,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-49"
+  },
+  {
+    "seatId": 50,
+    "branchId": 1,
+    "type": "READING",
+    "label": "R-50"
+  },
+  {
+    "seatId": 51,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-1"
+  },
+  {
+    "seatId": 52,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-2"
+  },
+  {
+    "seatId": 53,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-3"
+  },
+  {
+    "seatId": 54,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-4"
+  },
+  {
+    "seatId": 55,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-5"
+  },
+  {
+    "seatId": 56,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-6"
+  },
+  {
+    "seatId": 57,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-7"
+  },
+  {
+    "seatId": 58,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-8"
+  },
+  {
+    "seatId": 59,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-9"
+  },
+  {
+    "seatId": 60,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-10"
+  },
+  {
+    "seatId": 61,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-11"
+  },
+  {
+    "seatId": 62,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-12"
+  },
+  {
+    "seatId": 63,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-13"
+  },
+  {
+    "seatId": 64,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-14"
+  },
+  {
+    "seatId": 65,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-15"
+  },
+  {
+    "seatId": 66,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-16"
+  },
+  {
+    "seatId": 67,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-17"
+  },
+  {
+    "seatId": 68,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-18"
+  },
+  {
+    "seatId": 69,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-19"
+  },
+  {
+    "seatId": 70,
+    "branchId": 1,
+    "type": "COMPUTER",
+    "label": "C-20"
+  },
+  {
+    "seatId": 71,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-1"
+  },
+  {
+    "seatId": 72,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-2"
+  },
+  {
+    "seatId": 73,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-3"
+  },
+  {
+    "seatId": 74,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-4"
+  },
+  {
+    "seatId": 75,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-5"
+  },
+  {
+    "seatId": 76,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-6"
+  },
+  {
+    "seatId": 77,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-7"
+  },
+  {
+    "seatId": 78,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-8"
+  },
+  {
+    "seatId": 79,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-9"
+  },
+  {
+    "seatId": 80,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-10"
+  },
+  {
+    "seatId": 81,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-11"
+  },
+  {
+    "seatId": 82,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-12"
+  },
+  {
+    "seatId": 83,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-13"
+  },
+  {
+    "seatId": 84,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-14"
+  },
+  {
+    "seatId": 85,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-15"
+  },
+  {
+    "seatId": 86,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-16"
+  },
+  {
+    "seatId": 87,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-17"
+  },
+  {
+    "seatId": 88,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-18"
+  },
+  {
+    "seatId": 89,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-19"
+  },
+  {
+    "seatId": 90,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-20"
+  },
+  {
+    "seatId": 91,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-21"
+  },
+  {
+    "seatId": 92,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-22"
+  },
+  {
+    "seatId": 93,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-23"
+  },
+  {
+    "seatId": 94,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-24"
+  },
+  {
+    "seatId": 95,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-25"
+  },
+  {
+    "seatId": 96,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-26"
+  },
+  {
+    "seatId": 97,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-27"
+  },
+  {
+    "seatId": 98,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-28"
+  },
+  {
+    "seatId": 99,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-29"
+  },
+  {
+    "seatId": 100,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-30"
+  },
+  {
+    "seatId": 101,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-31"
+  },
+  {
+    "seatId": 102,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-32"
+  },
+  {
+    "seatId": 103,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-33"
+  },
+  {
+    "seatId": 104,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-34"
+  },
+  {
+    "seatId": 105,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-35"
+  },
+  {
+    "seatId": 106,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-36"
+  },
+  {
+    "seatId": 107,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-37"
+  },
+  {
+    "seatId": 108,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-38"
+  },
+  {
+    "seatId": 109,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-39"
+  },
+  {
+    "seatId": 110,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-40"
+  },
+  {
+    "seatId": 111,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-41"
+  },
+  {
+    "seatId": 112,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-42"
+  },
+  {
+    "seatId": 113,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-43"
+  },
+  {
+    "seatId": 114,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-44"
+  },
+  {
+    "seatId": 115,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-45"
+  },
+  {
+    "seatId": 116,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-46"
+  },
+  {
+    "seatId": 117,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-47"
+  },
+  {
+    "seatId": 118,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-48"
+  },
+  {
+    "seatId": 119,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-49"
+  },
+  {
+    "seatId": 120,
+    "branchId": 2,
+    "type": "READING",
+    "label": "R-50"
+  },
+  {
+    "seatId": 121,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-1"
+  },
+  {
+    "seatId": 122,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-2"
+  },
+  {
+    "seatId": 123,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-3"
+  },
+  {
+    "seatId": 124,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-4"
+  },
+  {
+    "seatId": 125,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-5"
+  },
+  {
+    "seatId": 126,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-6"
+  },
+  {
+    "seatId": 127,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-7"
+  },
+  {
+    "seatId": 128,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-8"
+  },
+  {
+    "seatId": 129,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-9"
+  },
+  {
+    "seatId": 130,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-10"
+  },
+  {
+    "seatId": 131,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-11"
+  },
+  {
+    "seatId": 132,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-12"
+  },
+  {
+    "seatId": 133,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-13"
+  },
+  {
+    "seatId": 134,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-14"
+  },
+  {
+    "seatId": 135,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-15"
+  },
+  {
+    "seatId": 136,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-16"
+  },
+  {
+    "seatId": 137,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-17"
+  },
+  {
+    "seatId": 138,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-18"
+  },
+  {
+    "seatId": 139,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-19"
+  },
+  {
+    "seatId": 140,
+    "branchId": 2,
+    "type": "COMPUTER",
+    "label": "C-20"
+  },
+  {
+    "seatId": 141,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-1"
+  },
+  {
+    "seatId": 142,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-2"
+  },
+  {
+    "seatId": 143,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-3"
+  },
+  {
+    "seatId": 144,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-4"
+  },
+  {
+    "seatId": 145,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-5"
+  },
+  {
+    "seatId": 146,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-6"
+  },
+  {
+    "seatId": 147,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-7"
+  },
+  {
+    "seatId": 148,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-8"
+  },
+  {
+    "seatId": 149,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-9"
+  },
+  {
+    "seatId": 150,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-10"
+  },
+  {
+    "seatId": 151,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-11"
+  },
+  {
+    "seatId": 152,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-12"
+  },
+  {
+    "seatId": 153,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-13"
+  },
+  {
+    "seatId": 154,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-14"
+  },
+  {
+    "seatId": 155,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-15"
+  },
+  {
+    "seatId": 156,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-16"
+  },
+  {
+    "seatId": 157,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-17"
+  },
+  {
+    "seatId": 158,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-18"
+  },
+  {
+    "seatId": 159,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-19"
+  },
+  {
+    "seatId": 160,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-20"
+  },
+  {
+    "seatId": 161,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-21"
+  },
+  {
+    "seatId": 162,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-22"
+  },
+  {
+    "seatId": 163,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-23"
+  },
+  {
+    "seatId": 164,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-24"
+  },
+  {
+    "seatId": 165,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-25"
+  },
+  {
+    "seatId": 166,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-26"
+  },
+  {
+    "seatId": 167,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-27"
+  },
+  {
+    "seatId": 168,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-28"
+  },
+  {
+    "seatId": 169,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-29"
+  },
+  {
+    "seatId": 170,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-30"
+  },
+  {
+    "seatId": 171,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-31"
+  },
+  {
+    "seatId": 172,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-32"
+  },
+  {
+    "seatId": 173,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-33"
+  },
+  {
+    "seatId": 174,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-34"
+  },
+  {
+    "seatId": 175,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-35"
+  },
+  {
+    "seatId": 176,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-36"
+  },
+  {
+    "seatId": 177,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-37"
+  },
+  {
+    "seatId": 178,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-38"
+  },
+  {
+    "seatId": 179,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-39"
+  },
+  {
+    "seatId": 180,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-40"
+  },
+  {
+    "seatId": 181,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-41"
+  },
+  {
+    "seatId": 182,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-42"
+  },
+  {
+    "seatId": 183,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-43"
+  },
+  {
+    "seatId": 184,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-44"
+  },
+  {
+    "seatId": 185,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-45"
+  },
+  {
+    "seatId": 186,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-46"
+  },
+  {
+    "seatId": 187,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-47"
+  },
+  {
+    "seatId": 188,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-48"
+  },
+  {
+    "seatId": 189,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-49"
+  },
+  {
+    "seatId": 190,
+    "branchId": 3,
+    "type": "READING",
+    "label": "R-50"
+  },
+  {
+    "seatId": 191,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-1"
+  },
+  {
+    "seatId": 192,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-2"
+  },
+  {
+    "seatId": 193,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-3"
+  },
+  {
+    "seatId": 194,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-4"
+  },
+  {
+    "seatId": 195,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-5"
+  },
+  {
+    "seatId": 196,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-6"
+  },
+  {
+    "seatId": 197,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-7"
+  },
+  {
+    "seatId": 198,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-8"
+  },
+  {
+    "seatId": 199,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-9"
+  },
+  {
+    "seatId": 200,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-10"
+  },
+  {
+    "seatId": 201,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-11"
+  },
+  {
+    "seatId": 202,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-12"
+  },
+  {
+    "seatId": 203,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-13"
+  },
+  {
+    "seatId": 204,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-14"
+  },
+  {
+    "seatId": 205,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-15"
+  },
+  {
+    "seatId": 206,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-16"
+  },
+  {
+    "seatId": 207,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-17"
+  },
+  {
+    "seatId": 208,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-18"
+  },
+  {
+    "seatId": 209,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-19"
+  },
+  {
+    "seatId": 210,
+    "branchId": 3,
+    "type": "COMPUTER",
+    "label": "C-20"
+  },
+  {
+    "seatId": 211,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-1"
+  },
+  {
+    "seatId": 212,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-2"
+  },
+  {
+    "seatId": 213,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-3"
+  },
+  {
+    "seatId": 214,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-4"
+  },
+  {
+    "seatId": 215,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-5"
+  },
+  {
+    "seatId": 216,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-6"
+  },
+  {
+    "seatId": 217,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-7"
+  },
+  {
+    "seatId": 218,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-8"
+  },
+  {
+    "seatId": 219,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-9"
+  },
+  {
+    "seatId": 220,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-10"
+  },
+  {
+    "seatId": 221,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-11"
+  },
+  {
+    "seatId": 222,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-12"
+  },
+  {
+    "seatId": 223,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-13"
+  },
+  {
+    "seatId": 224,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-14"
+  },
+  {
+    "seatId": 225,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-15"
+  },
+  {
+    "seatId": 226,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-16"
+  },
+  {
+    "seatId": 227,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-17"
+  },
+  {
+    "seatId": 228,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-18"
+  },
+  {
+    "seatId": 229,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-19"
+  },
+  {
+    "seatId": 230,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-20"
+  },
+  {
+    "seatId": 231,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-21"
+  },
+  {
+    "seatId": 232,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-22"
+  },
+  {
+    "seatId": 233,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-23"
+  },
+  {
+    "seatId": 234,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-24"
+  },
+  {
+    "seatId": 235,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-25"
+  },
+  {
+    "seatId": 236,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-26"
+  },
+  {
+    "seatId": 237,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-27"
+  },
+  {
+    "seatId": 238,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-28"
+  },
+  {
+    "seatId": 239,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-29"
+  },
+  {
+    "seatId": 240,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-30"
+  },
+  {
+    "seatId": 241,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-31"
+  },
+  {
+    "seatId": 242,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-32"
+  },
+  {
+    "seatId": 243,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-33"
+  },
+  {
+    "seatId": 244,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-34"
+  },
+  {
+    "seatId": 245,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-35"
+  },
+  {
+    "seatId": 246,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-36"
+  },
+  {
+    "seatId": 247,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-37"
+  },
+  {
+    "seatId": 248,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-38"
+  },
+  {
+    "seatId": 249,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-39"
+  },
+  {
+    "seatId": 250,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-40"
+  },
+  {
+    "seatId": 251,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-41"
+  },
+  {
+    "seatId": 252,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-42"
+  },
+  {
+    "seatId": 253,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-43"
+  },
+  {
+    "seatId": 254,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-44"
+  },
+  {
+    "seatId": 255,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-45"
+  },
+  {
+    "seatId": 256,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-46"
+  },
+  {
+    "seatId": 257,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-47"
+  },
+  {
+    "seatId": 258,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-48"
+  },
+  {
+    "seatId": 259,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-49"
+  },
+  {
+    "seatId": 260,
+    "branchId": 4,
+    "type": "READING",
+    "label": "R-50"
+  },
+  {
+    "seatId": 261,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-1"
+  },
+  {
+    "seatId": 262,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-2"
+  },
+  {
+    "seatId": 263,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-3"
+  },
+  {
+    "seatId": 264,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-4"
+  },
+  {
+    "seatId": 265,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-5"
+  },
+  {
+    "seatId": 266,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-6"
+  },
+  {
+    "seatId": 267,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-7"
+  },
+  {
+    "seatId": 268,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-8"
+  },
+  {
+    "seatId": 269,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-9"
+  },
+  {
+    "seatId": 270,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-10"
+  },
+  {
+    "seatId": 271,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-11"
+  },
+  {
+    "seatId": 272,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-12"
+  },
+  {
+    "seatId": 273,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-13"
+  },
+  {
+    "seatId": 274,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-14"
+  },
+  {
+    "seatId": 275,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-15"
+  },
+  {
+    "seatId": 276,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-16"
+  },
+  {
+    "seatId": 277,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-17"
+  },
+  {
+    "seatId": 278,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-18"
+  },
+  {
+    "seatId": 279,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-19"
+  },
+  {
+    "seatId": 280,
+    "branchId": 4,
+    "type": "COMPUTER",
+    "label": "C-20"
+  },
+  {
+    "seatId": 281,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-1"
+  },
+  {
+    "seatId": 282,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-2"
+  },
+  {
+    "seatId": 283,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-3"
+  },
+  {
+    "seatId": 284,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-4"
+  },
+  {
+    "seatId": 285,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-5"
+  },
+  {
+    "seatId": 286,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-6"
+  },
+  {
+    "seatId": 287,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-7"
+  },
+  {
+    "seatId": 288,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-8"
+  },
+  {
+    "seatId": 289,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-9"
+  },
+  {
+    "seatId": 290,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-10"
+  },
+  {
+    "seatId": 291,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-11"
+  },
+  {
+    "seatId": 292,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-12"
+  },
+  {
+    "seatId": 293,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-13"
+  },
+  {
+    "seatId": 294,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-14"
+  },
+  {
+    "seatId": 295,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-15"
+  },
+  {
+    "seatId": 296,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-16"
+  },
+  {
+    "seatId": 297,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-17"
+  },
+  {
+    "seatId": 298,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-18"
+  },
+  {
+    "seatId": 299,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-19"
+  },
+  {
+    "seatId": 300,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-20"
+  },
+  {
+    "seatId": 301,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-21"
+  },
+  {
+    "seatId": 302,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-22"
+  },
+  {
+    "seatId": 303,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-23"
+  },
+  {
+    "seatId": 304,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-24"
+  },
+  {
+    "seatId": 305,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-25"
+  },
+  {
+    "seatId": 306,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-26"
+  },
+  {
+    "seatId": 307,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-27"
+  },
+  {
+    "seatId": 308,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-28"
+  },
+  {
+    "seatId": 309,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-29"
+  },
+  {
+    "seatId": 310,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-30"
+  },
+  {
+    "seatId": 311,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-31"
+  },
+  {
+    "seatId": 312,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-32"
+  },
+  {
+    "seatId": 313,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-33"
+  },
+  {
+    "seatId": 314,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-34"
+  },
+  {
+    "seatId": 315,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-35"
+  },
+  {
+    "seatId": 316,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-36"
+  },
+  {
+    "seatId": 317,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-37"
+  },
+  {
+    "seatId": 318,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-38"
+  },
+  {
+    "seatId": 319,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-39"
+  },
+  {
+    "seatId": 320,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-40"
+  },
+  {
+    "seatId": 321,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-41"
+  },
+  {
+    "seatId": 322,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-42"
+  },
+  {
+    "seatId": 323,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-43"
+  },
+  {
+    "seatId": 324,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-44"
+  },
+  {
+    "seatId": 325,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-45"
+  },
+  {
+    "seatId": 326,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-46"
+  },
+  {
+    "seatId": 327,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-47"
+  },
+  {
+    "seatId": 328,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-48"
+  },
+  {
+    "seatId": 329,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-49"
+  },
+  {
+    "seatId": 330,
+    "branchId": 5,
+    "type": "READING",
+    "label": "R-50"
+  },
+  {
+    "seatId": 331,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-1"
+  },
+  {
+    "seatId": 332,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-2"
+  },
+  {
+    "seatId": 333,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-3"
+  },
+  {
+    "seatId": 334,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-4"
+  },
+  {
+    "seatId": 335,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-5"
+  },
+  {
+    "seatId": 336,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-6"
+  },
+  {
+    "seatId": 337,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-7"
+  },
+  {
+    "seatId": 338,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-8"
+  },
+  {
+    "seatId": 339,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-9"
+  },
+  {
+    "seatId": 340,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-10"
+  },
+  {
+    "seatId": 341,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-11"
+  },
+  {
+    "seatId": 342,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-12"
+  },
+  {
+    "seatId": 343,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-13"
+  },
+  {
+    "seatId": 344,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-14"
+  },
+  {
+    "seatId": 345,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-15"
+  },
+  {
+    "seatId": 346,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-16"
+  },
+  {
+    "seatId": 347,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-17"
+  },
+  {
+    "seatId": 348,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-18"
+  },
+  {
+    "seatId": 349,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-19"
+  },
+  {
+    "seatId": 350,
+    "branchId": 5,
+    "type": "COMPUTER",
+    "label": "C-20"
+  }
+]
