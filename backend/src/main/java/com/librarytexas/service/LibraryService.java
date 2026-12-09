@@ -1,5 +1,5 @@
 package com.librarytexas.service;
-
+import com.librarytexas.model.SeatAvailability;
 import com.librarytexas.exception.NotFoundException;
 import com.librarytexas.model.Author;
 import com.librarytexas.model.Book;
