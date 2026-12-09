@@ -10,7 +10,10 @@ import com.librarytexas.model.MonthlyFinance;
 import com.librarytexas.model.SuperAdminSummary;
 import com.librarytexas.service.DailyReportService;
 import com.librarytexas.service.LibraryService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 /** Admin overview (Phase 2), end-of-day reports (Phase 3), finance + super admin (Phase 4). */
 @RestController
@@ -29,9 +33,37 @@ public class AdminController {
     private final LibraryService service;
     private final DailyReportService reports;
 
+    // Admin login (Phase 6): the one admin username + password, from
+    // application.properties (app.admin-username / app.admin-password).
+    // Defaults are admin / admin123 — a learning-app login, not real
+    // security. The password is checked here on the server, never in JS.
+    @Value("${app.admin-username:admin}")
+    private String adminUsername;
+
+    @Value("${app.admin-password:admin123}")
+    private String adminPassword;
+
     public AdminController(LibraryService service, DailyReportService reports) {
         this.service = service;
         this.reports = reports;
+    }
+
+    /**
+     * Admin login: POST /api/admin/login, body { "username": "admin",
+     * "password": "admin123" }. Returns 200 { username, role: "ADMIN" }
+     * on a match, 401 { message } on a wrong username or password — and
+     * grants nothing on failure. The frontend only shows the Admin
+     * Overview tab after a successful login.
+     */
+    @PostMapping("/login")
+    public ResponseEntity<Map<String, String>> adminLogin(@RequestBody AdminLoginRequest request) {
+        String username = request != null ? request.getUsername() : null;
+        String password = request != null ? request.getPassword() : null;
+        if (adminUsername.equals(username) && adminPassword.equals(password)) {
+            return ResponseEntity.ok(Map.of("username", adminUsername, "role", "ADMIN"));
+        }
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("message", "Wrong admin username or password."));
     }
 
     /**
@@ -133,6 +165,27 @@ public class AdminController {
 
         public void setDate(LocalDate date) {
             this.date = date;
+        }
+    }
+
+    public static class AdminLoginRequest {
+        private String username;
+        private String password;
+
+        public String getUsername() {
+            return username;
+        }
+
+        public void setUsername(String username) {
+            this.username = username;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
         }
     }
 }

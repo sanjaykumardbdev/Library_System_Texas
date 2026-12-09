@@ -297,8 +297,10 @@ check('preview shim: renew handler + daily-reports/totals + finance/monthly + su
     && shim.includes("parts[3] === 'monthly'") && shim.includes("parts[3] === 'comparison'")
     && shim.includes("parts[2] === 'availability'") && shim.includes("parts[3] === 'wallet'")
     && shim.includes("method === 'PUT'"));
-check('preview shim banner says Compact preview (Phase 5)',
-  shim.includes('Compact preview (Phase 5)'));
+// The banner is a living "current phase" label: Phase 6 moved it on, so
+// this now expects the current banner (the Phase 6 verifier owns it).
+check('preview shim banner says Compact preview (Phase 6)',
+  shim.includes('Compact preview (Phase 6)'));
 
 // --- built frontend -------------------------------------------------------
 const distDir = join(root, 'frontend', 'dist', 'assets');
@@ -314,8 +316,8 @@ if (!existsSync(distDir)) {
 
 // --- generated preview + report -------------------------------------------
 const previewPath = join(process.env.HOME || '', 'workspace', 'library-system-texas-standalone.html');
-check('standalone preview HTML exists and carries the Phase 5 banner',
-  existsSync(previewPath) && readFileSync(previewPath, 'utf8').includes('Compact preview (Phase 5)'),
+check('standalone preview HTML exists and carries the Phase 6 banner',
+  existsSync(previewPath) && readFileSync(previewPath, 'utf8').includes('Compact preview (Phase 6)'),
   existsSync(previewPath) ? '' : 'rebuild with: node tools/build-standalone-preview.mjs');
 const eodHtmlPath = join(process.env.HOME || '', 'workspace', 'library-end-of-day-report-2026-12-09.html');
 check('end-of-day report HTML exists and has the Print report button',

@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
@@ -815,6 +816,9 @@ public class LibraryService {
      * Book a seat. Reading = 2 hours, computer = 1 hour. Computer use is
      * capped at 3 hours total per member per week (Mon-Sun). A seat cannot
      * be double-booked for overlapping times on the same date.
+     * Phase 6: a slot whose start is at or before the current moment can
+     * never be booked — for today's date the start time must be later
+     * than the current time (server local time). Past dates stay blocked.
      */
     public synchronized SeatBooking bookSeat(int memberId, int seatId,
                                             LocalDate date, String startTime) {
@@ -828,6 +832,13 @@ public class LibraryService {
             throw new IllegalArgumentException("Cannot book a seat in the past: " + date);
         }
         int startMinutes = toMinutes(requireTime(startTime));
+        if (date.equals(LocalDate.now())) {
+            int nowMinutes = LocalTime.now().getHour() * 60 + LocalTime.now().getMinute();
+            if (startMinutes <= nowMinutes) {
+                throw new IllegalArgumentException("Cannot book a seat in the past: "
+                        + date + " " + startTime + " has already passed");
+            }
+        }
         int duration = "COMPUTER".equalsIgnoreCase(seat.getType())
                 ? COMPUTER_BOOKING_HOURS
                 : READING_BOOKING_HOURS;
