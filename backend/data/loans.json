@@ -15250,4 +15250,52 @@
   "returnBranchId" : 0,
   "fine" : 0,
   "renewed" : false
+}, {
+  "loanId" : 1272,
+  "memberId" : 21,
+  "copyId" : 8,
+  "loanDate" : "2026-12-09",
+  "dueDate" : "2026-12-16",
+  "returnDate" : null,
+  "status" : "ISSUED",
+  "borrowBranchId" : 1,
+  "returnBranchId" : 0,
+  "fine" : 0,
+  "renewed" : false
+}, {
+  "loanId" : 1273,
+  "memberId" : 21,
+  "copyId" : 24,
+  "loanDate" : "2026-12-09",
+  "dueDate" : "2026-12-16",
+  "returnDate" : "2026-12-09",
+  "status" : "RETURNED",
+  "borrowBranchId" : 1,
+  "returnBranchId" : 1,
+  "fine" : 0,
+  "renewed" : false
+}, {
+  "loanId" : 1274,
+  "memberId" : 21,
+  "copyId" : 42,
+  "loanDate" : "2026-12-09",
+  "dueDate" : "2026-12-16",
+  "returnDate" : null,
+  "status" : "ISSUED",
+  "borrowBranchId" : 1,
+  "returnBranchId" : 0,
+  "fine" : 0,
+  "renewed" : false
+}, {
+  "loanId" : 1275,
+  "memberId" : 21,
+  "copyId" : 31,
+  "loanDate" : "2026-12-09",
+  "dueDate" : "2026-12-16",
+  "returnDate" : null,
+  "status" : "ISSUED",
+  "borrowBranchId" : 1,
+  "returnBranchId" : 0,
+  "fine" : 0,
+  "renewed" : false
 } ]
