@@ -39,7 +39,9 @@ export const api = {
     return request('/api/books' + (s ? `?${s}` : ''))
   },
   getBook: (id) => request(`/api/books/${id}`),
-  listCopies: (bookId) => request(`/api/books/${bookId}/copies`),
+  // Copies of one book (renamed from the duplicate listCopies key — the
+  // later duplicate used to win and broke api.listCopies() with no arg).
+  listCopiesForBook: (bookId) => request(`/api/books/${bookId}/copies`),
   addBook: (book) => request('/api/books', { method: 'POST', body: JSON.stringify(book) }),
   // Phase 5: edit a book's details (title, category, author, publisher, copies).
   updateBook: (id, book) =>

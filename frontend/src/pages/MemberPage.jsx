@@ -159,7 +159,7 @@ export default function MemberPage({ member, branch, branches, onSwitchBranch })
   async function showCopies(book) {
     setCopiesFor(book.title)
     try {
-      setCopies(await api.listCopies(book.bookId))
+      setCopies(await api.listCopiesForBook(book.bookId))
     } catch (err) {
       setError(err.message)
     }

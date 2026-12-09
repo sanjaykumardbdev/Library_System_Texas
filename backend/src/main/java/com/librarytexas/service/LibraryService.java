@@ -15,6 +15,7 @@ import com.librarytexas.model.MemberWallet;
 import com.librarytexas.model.MonthlyFinance;
 import com.librarytexas.model.Publisher;
 import com.librarytexas.model.Seat;
+import com.librarytexas.model.SeatAvailability;
 import com.librarytexas.model.SeatBooking;
 import com.librarytexas.model.SuperAdminSummary;
 import com.librarytexas.model.WalletEntry;
