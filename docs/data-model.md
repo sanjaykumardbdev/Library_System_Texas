@@ -85,6 +85,27 @@ the loans/copies/bookings, do not treat it as source data.
   Oracle this is the same check against `SEAT_BOOKINGS` + the server
   clock — no new column needed.
 
+## Phase 6 (continued) notes — admin member details + branch seat availability
+
+- **No new JSON file, no new table:** both views are derived from the
+  files that already exist. Member details reads `members.json`,
+  `loans.json`, `wallets.json`, `seat-bookings.json`, `books.json` and
+  `book-copies.json`; branch availability reads `seats.json` +
+  `seat-bookings.json`. The present/past split (loans still ISSUED vs
+  returned/lost/stolen; bookings ACTIVE from today onward vs cancelled
+  or earlier dates) is a display rule in the frontend.
+- **New endpoints:** `GET /api/members/{id}/seat-bookings`,
+  `GET /api/branches/{id}/seat-availability?date=YYYY-MM-DD` (date
+  optional, defaults to today) and `GET /api/copies`. In Oracle these
+  are the same queries against `SEAT_BOOKINGS`, `SEATS` and
+  `BOOK_COPIES` — no new table needed. `SeatAvailability` is a
+  response object only, never stored.
+- **Availability rule (whole day):** a seat is free for a date if it
+  has no ACTIVE booking on that date. It is deliberately different
+  from the seat map's slot rule (free at a chosen start time, with
+  overlap) — the counts answer "how many seats are free at all today",
+  the map answers "which seats are free at 10:00".
+
 ## Where the seam is
 
 ```text

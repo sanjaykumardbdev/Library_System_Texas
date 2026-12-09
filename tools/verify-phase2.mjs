@@ -9,6 +9,11 @@
 // scheduled task on Muse's side calling the generator's --date mode. This
 // verifier checks that no Java source contains the 4 AM cron, so a day is
 // never double-generated.
+// LIVE ACTIVITY: real members (memberId 21+, added through the app, e.g.
+// San himself on 2026-12-09) sit on top of the frozen 31-day test data.
+// The test-data checks below run on the frozen set (members 1-20) only, so
+// real borrowing/booking no longer breaks them; live activity gets its own
+// checks (ISSUED loans with no return date yet, valid copies/seats).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,32 +57,44 @@ const canon = (v) => {
 };
 const dates = Array.from({ length: 31 }, (_, i) => addDays('2026-11-09', i));
 
+// Frozen test set vs live activity (see header note).
+const testMembers = members.filter((m) => m.memberId <= 20);
+const testLoans = loans.filter((l) => l.memberId <= 20);
+const testBookings = seatBookings.filter((b) => b.memberId <= 20);
+const liveLoans = loans.filter((l) => l.status === 'ISSUED');
+const liveBookings = seatBookings.filter((b) => b.memberId > 20);
+const liveCopyIds = new Set(liveLoans.map((l) => l.copyId));
+
 // --- 31-day window ------------------------------------------------------
-check('loans span Nov 9-Dec 9 only',
-  loans.every((l) => l.loanDate >= '2026-11-09' && l.loanDate <= '2026-12-09') &&
-  loans.every((l) => l.returnDate >= '2026-11-09' && l.returnDate <= '2026-12-09'),
-  `${loans.length} loans`);
+check('test loans span Nov 9-Dec 9 only',
+  testLoans.every((l) => l.loanDate >= '2026-11-09' && l.loanDate <= '2026-12-09') &&
+  testLoans.every((l) => l.returnDate >= '2026-11-09' && l.returnDate <= '2026-12-09'),
+  `${testLoans.length} test loans + ${liveLoans.length} live`);
 check('every day Nov 9-Dec 9 has borrows',
   dates.every((d) => loans.some((l) => l.loanDate === d)));
 check('daily-reports.json has 31 entries Nov 9-Dec 9',
   dailyReports.length === 31 &&
   JSON.stringify(dailyReports.map((r) => r.date)) === JSON.stringify(dates));
-check('every loan is closed (RETURNED or LOST), none still ISSUED',
-  loans.every((l) => l.status === 'RETURNED' || l.status === 'LOST'));
+check('every test loan is closed (RETURNED or LOST), none still ISSUED',
+  testLoans.every((l) => l.status === 'RETURNED' || l.status === 'LOST'));
+check('live loans are ISSUED, due loan date + 7, no return date yet',
+  liveLoans.every((l) => l.returnDate === null && l.dueDate === addDays(l.loanDate, 7) &&
+    memberById(l.memberId) && copyById.has(l.copyId)),
+  `${liveLoans.length} live loans`);
 
 // --- sessions: 5 users per branch, 25 sessions/day -----------------------
 // Sessions are not stored as entities; they are visible in the seat
 // bookings (one 2-hour reading seat per session) and in the borrows.
-check('25 seat bookings per day (one per session)',
-  dates.every((d) => seatBookings.filter((b) => b.date === d).length === 25),
-  `${seatBookings.length} total`);
-check('each day, 5 distinct members per branch in the seat bookings',
+check('25 test seat bookings per day (one per session)',
+  dates.every((d) => testBookings.filter((b) => b.date === d).length === 25),
+  `${testBookings.length} test + ${liveBookings.length} live`);
+check('each day, 5 distinct test members per branch in the seat bookings',
   dates.every((d) => lendingBranches.every((b) =>
-    new Set(seatBookings.filter((x) => x.date === d && x.branchId === b.branchId).map((x) => x.memberId)).size === 5)));
-check('each day, all 20 members log in (one has 2 sessions at 2 branches for 5 members)',
+    new Set(testBookings.filter((x) => x.date === d && x.branchId === b.branchId).map((x) => x.memberId)).size === 5)));
+check('each day, all 20 test members log in (one has 2 sessions at 2 branches for 5 members)',
   dates.every((d) => {
     const byMember = new Map();
-    for (const b of seatBookings.filter((x) => x.date === d)) {
+    for (const b of testBookings.filter((x) => x.date === d)) {
       byMember.set(b.memberId, (byMember.get(b.memberId) || 0) + 1);
     }
     return byMember.size === 20 &&
@@ -91,12 +108,12 @@ check('each day, borrows happen at every branch on most days',
   // of 8-10 day late loans, so a branch can have a zero-borrow day.
   // The bar is every branch lending on at least 25 of the 31 days.
   lendingBranches.every((b) =>
-    dates.filter((d) => loans.some((l) => l.loanDate === d && l.borrowBranchId === b.branchId)).length >= 25),
+    dates.filter((d) => testLoans.some((l) => l.loanDate === d && l.borrowBranchId === b.branchId)).length >= 25),
   lendingBranches.map((b) =>
-    `${b.branchName} ${dates.filter((d) => loans.some((l) => l.loanDate === d && l.borrowBranchId === b.branchId)).length}d`).join(', '));
+    `${b.branchName} ${dates.filter((d) => testLoans.some((l) => l.loanDate === d && l.borrowBranchId === b.branchId)).length}d`).join(', '));
 
 // --- 50/50 on-time / late split -----------------------------------------
-const returned = loans.filter((l) => l.status === 'RETURNED');
+const returned = testLoans.filter((l) => l.status === 'RETURNED');
 const late = returned.filter((l) => l.returnDate > l.dueDate);
 const onTime = returned.filter((l) => l.returnDate <= l.dueDate);
 check('50/50 on-time/late split (within 1 loan)',
@@ -108,8 +125,8 @@ check('every late return fine = $1 x days late',
 check('every on-time return fine = $0', onTime.every((l) => l.fine === 0));
 check('every loan due date is loan date + 7 days',
   loans.every((l) => l.dueDate === addDays(l.loanDate, 7)));
-check('every loan return is on/after its loan date',
-  loans.every((l) => l.returnDate >= l.loanDate));
+check('every test loan return is on/after its loan date',
+  testLoans.every((l) => l.returnDate >= l.loanDate));
 
 // --- cross-branch returns ------------------------------------------------
 const cross = returned.filter((l) => l.returnBranchId !== l.borrowBranchId);
@@ -122,7 +139,7 @@ function baselineCopies() {
   const out = [];
   for (const book of books) {
     for (let branchId = 1; branchId <= 5; branchId++) {
-      out.push({ copyId: (book.bookId - 1) * 5 + branchId, bookId: book.bookId, branchId, status: 'AVAILABLE', lostDate: null });
+      out.push({ copyId: (book.bookId - 1) * 5 + branchId, bookId: book.bookId, branchId, status: 'AVAILABLE', lostDate: null, stolenDate: null });
     }
   }
   return out;
@@ -130,7 +147,7 @@ function baselineCopies() {
 const replay = baselineCopies();
 const replayById = new Map(replay.map((c) => [c.copyId, c]));
 const events = [];
-for (const loan of loans) {
+for (const loan of testLoans) {
   events.push({ date: loan.loanDate, seq: loan.loanId * 2, kind: 'issue', loan });
   if (loan.status === 'RETURNED') events.push({ date: loan.returnDate, seq: loan.loanId * 2 + 1, kind: 'return', loan });
 }
@@ -162,12 +179,16 @@ for (const ev of events) {
 }
 check('no copy was double-issued (replay)', doubleIssue === 0, `${doubleIssue} problems`);
 check('returns move the copy to the return branch (replay)', badReturnBranch === 0);
-check('replayed final copy state matches book-copies.json',
-  canon(replay) === canon(copies));
-check('all copies AVAILABLE except LOST ones at end of window',
-  copies.every((c) => c.status === 'AVAILABLE' || c.status === 'LOST') &&
+check('copies ISSUED in the file are exactly the live loans’ copies',
+  copies.filter((c) => c.status === 'ISSUED').length === liveLoans.length &&
+  copies.filter((c) => c.status === 'ISSUED').every((c) => liveCopyIds.has(c.copyId)),
+  `${liveLoans.length} live ISSUED copies`);
+check('replayed final copy state matches book-copies.json (excluding live ISSUED copies)',
+  copies.every((c) => liveCopyIds.has(c.copyId) || canon(replayById.get(c.copyId)) === canon(c)));
+check('all copies AVAILABLE except LOST ones and live ISSUED ones at end of window',
+  copies.every((c) => c.status === 'AVAILABLE' || c.status === 'LOST' || liveCopyIds.has(c.copyId)) &&
   copies.filter((c) => c.status === 'LOST').length === lostCopies.length,
-  `${copies.filter((c) => c.status === 'AVAILABLE').length} available, ${lostCopies.length} lost`);
+  `${copies.filter((c) => c.status === 'AVAILABLE').length} available, ${lostCopies.length} lost, ${liveLoans.length} live ISSUED`);
 check('every loan references a real copy/member/book',
   loans.every((l) => copyById.has(l.copyId) && memberById(l.memberId) &&
     bookById(copyById.get(l.copyId).bookId)));
@@ -201,12 +222,18 @@ check('LOST copies are not counted as available anywhere',
 
 // --- seat bookings -------------------------------------------------------
 const readingSeats = seats.filter((s) => s.type === 'READING');
-check('775 seat bookings (25/day x 31 days)', seatBookings.length === 775, `${seatBookings.length}`);
-check('every seat booking is READING, 2 hours, ACTIVE',
-  seatBookings.every((b) => {
+check('775 test seat bookings (25/day x 31 days)', testBookings.length === 775, `${testBookings.length} test + ${liveBookings.length} live`);
+check('every test seat booking is READING, 2 hours, ACTIVE',
+  testBookings.every((b) => {
     const seat = seats.find((s) => s.seatId === b.seatId);
     return seat && seat.type === 'READING' && b.durationHours === 2 && b.status === 'ACTIVE';
   }));
+check('live seat bookings are valid (real seat/member, 1-2 hours, ACTIVE)',
+  liveBookings.every((b) => {
+    const seat = seats.find((s) => s.seatId === b.seatId);
+    return seat && memberById(b.memberId) && b.durationHours >= 1 && b.durationHours <= 2 && b.status === 'ACTIVE';
+  }),
+  `${liveBookings.length} live bookings`);
 const toMinutes = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 let overlaps = 0;
 for (let i = 0; i < seatBookings.length; i++) {
@@ -222,7 +249,7 @@ check('no overlapping seat bookings for the same seat/date', overlaps === 0, `${
 
 // --- daily reports match the transactions --------------------------------
 function expectedReport(date) {
-  const returns = loans
+  const returns = testLoans
     .filter((l) => l.status === 'RETURNED' && l.returnDate === date)
     .sort((a, b) => a.loanId - b.loanId)
     .map((l) => {
@@ -273,14 +300,14 @@ function expectedReport(date) {
       lostCopies: at.filter((c) => c.status === 'LOST').length,
     };
   });
-  const memberUsage = members.map((m) => {
-    const returnedToday = loans.filter((l) => l.memberId === m.memberId && l.status === 'RETURNED' && l.returnDate === date);
-    const lostToday = loans.filter((l) => l.memberId === m.memberId && l.status === 'LOST' && l.returnDate === date);
+  const memberUsage = testMembers.map((m) => {
+    const returnedToday = testLoans.filter((l) => l.memberId === m.memberId && l.status === 'RETURNED' && l.returnDate === date);
+    const lostToday = testLoans.filter((l) => l.memberId === m.memberId && l.status === 'LOST' && l.returnDate === date);
     return {
       memberId: m.memberId, memberName: m.fullName, memberType: m.memberType,
-      booksBorrowed: loans.filter((l) => l.memberId === m.memberId && l.loanDate === date).length,
+      booksBorrowed: testLoans.filter((l) => l.memberId === m.memberId && l.loanDate === date).length,
       booksReturned: returnedToday.length,
-      readingSeatHours: seatBookings
+      readingSeatHours: testBookings
         .filter((b) => b.memberId === m.memberId && b.date === date && b.status === 'ACTIVE')
         .filter((b) => readingSeats.some((s) => s.seatId === b.seatId))
         .reduce((n, b) => n + b.durationHours, 0),
@@ -314,7 +341,7 @@ check('daily reports match the generated transactions (all 31)',
   reportMismatches.length === 0,
   reportMismatches.length ? `mismatch on: ${reportMismatches.join(', ')}` : '');
 check('report totals add up across the 31 days',
-  dailyReports.reduce((n, r) => n + r.totals.booksBorrowed, 0) === loans.length &&
+  dailyReports.reduce((n, r) => n + r.totals.booksBorrowed, 0) === testLoans.length &&
   dailyReports.reduce((n, r) => n + r.totals.booksReturned, 0) === returned.length &&
   dailyReports.reduce((n, r) => n + r.totals.copiesLost, 0) === lostCopies.length);
 

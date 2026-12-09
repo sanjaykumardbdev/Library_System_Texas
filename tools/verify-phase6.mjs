@@ -3,6 +3,9 @@
 // form sitting directly below the books, the admin login (admin / admin123,
 // checked on the server, Admin Overview hidden from members), and the
 // no-past-time booking rule (frontend + backend + preview shim).
+// Phase 6 (continued): admin member details (pick a member, see their
+// loans, fines and seat bookings) and branch seat availability (seats free
+// per branch per day, whole-day rule).
 // The Java backend itself cannot be compiled on this VM (no Java/Maven),
 // so the backend checks below are source-level; the first `mvn spring-boot:run`
 // on Windows is the real backend test. Run `npm run build` in frontend/
@@ -168,6 +171,92 @@ check('rule case F: tomorrow 09:00 is allowed',
 check('rule case G: same rule for computer seats (1h) — today 09:00 at 10:30 is past',
   isPast('2026-12-09', '09:00', '2026-12-09', toMin('10:30')) === true);
 
+// --- Phase 6 (continued): admin member details + branch seat availability ---
+const memberController = readSrc('backend/src/main/java/com/librarytexas/controller/MemberController.java');
+check('MemberController: GET /api/members/{id}/seat-bookings exists',
+  memberController.includes('@GetMapping("/{memberId}/seat-bookings")')
+    && memberController.includes('listMemberSeatBookings'));
+const branchController = readSrc('backend/src/main/java/com/librarytexas/controller/BranchController.java');
+check('BranchController: GET /api/branches/{id}/seat-availability exists (date optional)',
+  branchController.includes('@GetMapping("/{branchId}/seat-availability")')
+    && branchController.includes('seatAvailability'));
+const copyController = readSrc('backend/src/main/java/com/librarytexas/controller/CopyController.java');
+check('CopyController: GET /api/copies exists (all copies, loan copy -> book title)',
+  copyController.includes('@GetMapping') && copyController.includes('listCopies()'));
+const libraryService = readSrc('backend/src/main/java/com/librarytexas/service/LibraryService.java');
+check('LibraryService: seatAvailability(branchId, date) with the whole-day ACTIVE rule',
+  libraryService.includes('seatAvailability(int branchId, LocalDate date)')
+    && libraryService.includes('"ACTIVE".equalsIgnoreCase(b.getStatus())')
+    && libraryService.includes('b.getDate().equals(day)'));
+check('LibraryService: listMemberSeatBookings validates the member (404 if missing)',
+  libraryService.includes('listMemberSeatBookings(int memberId)') && libraryService.includes('getMember(memberId)'));
+check('LibraryService: listAllCopies reads findAllBookCopies',
+  libraryService.includes('listAllCopies()') && libraryService.includes('findAllBookCopies()'));
+const seatAvailability = readSrc('backend/src/main/java/com/librarytexas/model/SeatAvailability.java');
+check('SeatAvailability model: branch/date + reading/computer totals + available + booked seat ids',
+  seatAvailability.includes('readingTotal') && seatAvailability.includes('readingAvailable')
+    && seatAvailability.includes('computerTotal') && seatAvailability.includes('computerAvailable')
+    && seatAvailability.includes('readingBookedSeatIds') && seatAvailability.includes('computerBookedSeatIds'));
+
+check('api.js: listMemberSeatBookings calls /api/members/{id}/seat-bookings',
+  apiJs.includes('listMemberSeatBookings') && apiJs.includes('/seat-bookings`)'));
+check('api.js: getBranchSeatAvailability calls /api/branches/{id}/seat-availability?date=',
+  apiJs.includes('getBranchSeatAvailability') && apiJs.includes('/seat-availability?date='));
+check('api.js: listCopies calls /api/copies',
+  apiJs.includes("listCopies: () => request('/api/copies')"));
+
+const overview = readSrc('frontend/src/pages/AdminOverviewPage.jsx');
+check('AdminOverviewPage: Member Details + Branch Seats sub-tabs exist',
+  overview.includes("subTab === 'member'") && overview.includes("subTab === 'branchseats'")
+    && overview.includes('Member Details') && overview.includes('Branch Seats'));
+check('AdminOverviewPage: member dropdown (Select member) + View button, disabled until a member is picked',
+  overview.includes('Select member') && overview.includes('Select a member…')
+    && overview.includes('disabled={!selectedMemberId}'));
+check('AdminOverviewPage: detail view opens on View and has a Back button (closes the view)',
+  overview.includes('setViewedMemberId(selectedMemberId)')
+    && overview.includes("onBack={() => setViewedMemberId('')}"));
+check('AdminOverviewPage: leaving Member Details clears the picked member and the open view',
+  overview.includes("if (id !== 'member')") && overview.includes("setViewedMemberId('')"));
+const memberDetails = readSrc('frontend/src/pages/MemberDetailsView.jsx');
+check('MemberDetailsView: member info (name, type, email, phone, joined, status)',
+  memberDetails.includes('member.fullName') && memberDetails.includes('member.memberType')
+    && memberDetails.includes('member.email') && memberDetails.includes('member.phone')
+    && memberDetails.includes('member.joinDate') && memberDetails.includes('member.status'));
+check('MemberDetailsView: summary counts (total taken, out, returned, lost, stolen)',
+  memberDetails.includes('Books taken (total)') && memberDetails.includes('Currently out')
+    && memberDetails.includes('Returned') && memberDetails.includes('Lost') && memberDetails.includes('Stolen'));
+check('MemberDetailsView: loans split into present (ISSUED) and past history (returned/lost/stolen)',
+  memberDetails.includes("Books currently out") && memberDetails.includes('Past history')
+    && memberDetails.includes("l.status === 'ISSUED'"));
+check('MemberDetailsView: loans table has book title, copy, borrow branch, taken/due/return dates, fine, status',
+  memberDetails.includes('bookTitleOfCopy') && memberDetails.includes('Not returned')
+    && memberDetails.includes('Borrowed from') && memberDetails.includes('Taken date'));
+check('MemberDetailsView: fines paid, still due and total accrued (from the wallet)',
+  memberDetails.includes('Fines paid') && memberDetails.includes('Fines still due')
+    && memberDetails.includes('Total fines accrued'));
+check('MemberDetailsView: seat bookings split into present (ACTIVE, today or later) and past history',
+  memberDetails.includes('Seat bookings — present') && memberDetails.includes('Seat bookings — past history')
+    && memberDetails.includes("b.status === 'ACTIVE' && b.date >= today"));
+check('MemberDetailsView: loads loans + seat bookings + wallet + books + copies for the member',
+  memberDetails.includes('api.listMemberLoans') && memberDetails.includes('api.listMemberSeatBookings')
+    && memberDetails.includes('api.getMemberWallet') && memberDetails.includes('api.listBooks()')
+    && memberDetails.includes('api.listCopies()'));
+const branchSeats = readSrc('frontend/src/pages/BranchSeatsView.jsx');
+check('BranchSeatsView: branch dropdown over the lending branches, default Irving (branchId 1)',
+  branchSeats.includes('lending') && branchSeats.includes('useState(1)')
+    && branchSeats.includes('Branch'));
+check('BranchSeatsView: date picker defaults to today',
+  branchSeats.includes('useState(() => localTodayStr())'));
+check('BranchSeatsView: shows reading seats free of total and computer seats free of total',
+  branchSeats.includes('Reading seats free') && branchSeats.includes('Computer seats free'));
+check('BranchSeatsView: states the whole-day availability rule (no ACTIVE booking on that date)',
+  branchSeats.includes('no ACTIVE') && branchSeats.includes('whole day'));
+check('BranchSeatsView: reuses the SeatMap for the slot-by-slot picture',
+  branchSeats.includes('<SeatMap') && branchSeats.includes('startTime={startTime}'));
+check('Both new views are admin-only: they render only inside AdminOverviewPage, which App.jsx mounts for admin sessions only',
+  overview.includes('import MemberDetailsView') && overview.includes('import BranchSeatsView')
+    && appJsx.includes("{tab === 'overview' && session.role === 'admin' && <AdminOverviewPage"));
+
 // --- preview shim -----------------------------------------------------------
 const shim = readSrc('tools/build-standalone-preview.mjs');
 check('preview shim: POST /api/admin/login accepts admin/admin123 and 401s anything else',
@@ -178,6 +267,16 @@ check('preview shim: seat booking rejects a same-day start at or before now (loc
   shim.includes('function localToday()') && shim.includes('function nowMinutesLocal()')
     && shim.includes("body.date === localToday() && toMinutes(body.startTime) <= nowMinutesLocal()")
     && shim.includes('that time has already passed today'));
+check('preview shim: GET /api/members/{id}/seat-bookings filters bookings by member',
+  shim.includes("parts[3] === 'seat-bookings'") && shim.includes('b.memberId === sbMid'));
+check('preview shim: GET /api/branches/{id}/seat-availability computes the whole-day rule',
+  shim.includes("parts[3] === 'seat-availability'")
+    && shim.includes("b.status === 'ACTIVE' && b.date === avDate"));
+check('preview shim: GET /api/copies returns all book copies',
+  shim.includes("parts[1] === 'copies' && parts.length === 2 && method === 'GET'")
+    && shim.includes("json(DB['book-copies'])"));
+check('preview shim banner mentions Member Details and Branch Seats',
+  shim.includes('Member Details') && shim.includes('Branch Seats'));
 check('preview shim banner says Compact preview (Phase 6)',
   shim.includes('Compact preview (Phase 6)'));
 check('preview shim banner mentions pagination, admin login and the past-time rule',
@@ -201,6 +300,13 @@ check('README: "no password anywhere" corrected (admin password named in one con
     && readme.includes('change it in `backend/src/main/resources/application.properties`'));
 check('README API table lists POST /api/admin/login',
   readme.includes('POST | `/api/admin/login`'));
+check('README Phase 6 (continued): admin member details + branch seats + availability rule + new endpoints',
+  readme.includes('Admin member details (Phase 6, continued)')
+    && readme.includes('Branch seats (Phase 6, continued)')
+    && readme.includes('no ACTIVE booking on that date')
+    && readme.includes('`/api/members/{id}/seat-bookings`')
+    && readme.includes('`/api/branches/{id}/seat-availability?date=2026-12-09`')
+    && readme.includes('`/api/copies`'));
 check('README tools list includes verify-phase6.mjs',
   readme.includes('verify-phase6.mjs'));
 const dataModel = readSrc('docs/data-model.md');
@@ -215,7 +321,7 @@ if (!existsSync(distDir)) {
 } else {
   const jsFiles = readdirSync(distDir).filter((f) => f.endsWith('.js'));
   const js = jsFiles.map((f) => readFileSync(join(distDir, f), 'utf8')).join('\n');
-  for (const phrase of ['Log in as admin', 'Admin Overview', 'already passed today', 'Showing ', 'Seat map', 'My seat bookings']) {
+  for (const phrase of ['Log in as admin', 'Admin Overview', 'already passed today', 'Showing ', 'Seat map', 'My seat bookings', 'Member Details', 'Branch Seats', 'Seat bookings — present', 'Reading seats free']) {
     check(`built JS contains "${phrase}"`, js.includes(phrase));
   }
 }

@@ -61,7 +61,10 @@ check(
     seats.filter((s) => s.branchId === b.branchId).length === 0),
   branches.filter((b) => b.lending === false).map((b) => b.branchName).join(', ') || 'none',
 );
-check('20 members', members.length === 20);
+check('20 test members (1-20) present; live members may be added on top',
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    .every((id) => members.some((m) => m.memberId === id)),
+  `${members.length} members total`);
 check('50 books', books.length === 50);
 check('250 copies', copies.length === 250);
 const perBranch = lendingBranches.map((b) => copies.filter((c) => c.branchId === b.branchId).length);
@@ -71,10 +74,11 @@ check(
   'each book still has exactly 5 copies',
   books.every((b) => copies.filter((c) => c.bookId === b.bookId).length === 5),
 );
+const liveCopyIds = new Set(loans.filter((l) => l.status === 'ISSUED').map((l) => l.copyId));
 check(
-  'all non-LOST copies AVAILABLE (all generated loans are closed)',
-  copies.every((c) => c.status === 'AVAILABLE' || c.status === 'LOST'),
-  `${copies.filter((c) => c.status === 'LOST').length} LOST`,
+  'all non-LOST copies AVAILABLE, except copies out on live ISSUED loans',
+  copies.every((c) => c.status === 'AVAILABLE' || c.status === 'LOST' || liveCopyIds.has(c.copyId)),
+  `${copies.filter((c) => c.status === 'LOST').length} LOST, ${liveCopyIds.size} live ISSUED`,
 );
 check(
   'copies reference real books',

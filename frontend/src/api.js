@@ -23,6 +23,12 @@ async function request(path, options = {}) {
 export const api = {
   health: () => request('/api/health'),
   listBranches: () => request('/api/branches'),
+  // Phase 6 (continued): seats free at one branch on one date (whole-day
+  // rule — a seat counts as free if it has no ACTIVE booking that date).
+  getBranchSeatAvailability: (branchId, date) =>
+    request(`/api/branches/${branchId}/seat-availability?date=${encodeURIComponent(date)}`),
+  // Phase 6 (continued): all physical copies (loan copy -> book title).
+  listCopies: () => request('/api/copies'),
   // Phase 5: search (free text) + exact category + author id, all optional.
   listBooks: (search, category, authorId) => {
     const q = new URLSearchParams()
@@ -51,6 +57,8 @@ export const api = {
   listMemberLoans: (memberId) => request(`/api/members/${memberId}/loans`),
   // Phase 5: one member's wallet — fines paid and fines currently due.
   getMemberWallet: (memberId) => request(`/api/members/${memberId}/wallet`),
+  // Phase 6 (continued): one member's seat bookings, oldest first.
+  listMemberSeatBookings: (memberId) => request(`/api/members/${memberId}/seat-bookings`),
   listLoans: () => request('/api/loans'),
   issueBook: (memberId, bookId, branchId) =>
     request('/api/loans/issue', {

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import SeatMap from './SeatMap.jsx'
+import MemberDetailsView from './MemberDetailsView.jsx'
+import BranchSeatsView from './BranchSeatsView.jsx'
 
 // Admin overview (Phase 2): every member with the books they have taken, due
 // dates and fines — plus all seat bookings across branches. Phase 4 adds
@@ -32,6 +34,10 @@ export default function AdminOverviewPage({ branches }) {
   const [mapBranch, setMapBranch] = useState(1)
   const [mapDate, setMapDate] = useState(() => new Date().toISOString().slice(0, 10))
   const [mapTime, setMapTime] = useState('10:00')
+  // Phase 6 (continued): member picked in the Member Details sub-tab
+  // (dropdown choice) and the member whose details are open (after View).
+  const [selectedMemberId, setSelectedMemberId] = useState('')
+  const [viewedMemberId, setViewedMemberId] = useState('')
 
   const branchName = (id) => branches.find((b) => b.branchId === id)?.branchName || `Branch #${id}`
   const seatLabel = (id) => seats.find((s) => s.seatId === id)?.label || `#${id}`
@@ -96,6 +102,12 @@ export default function AdminOverviewPage({ branches }) {
 
   function pickSubTab(id) {
     setSubTab(id)
+    // Leaving Member Details clears the picked member and closes any
+    // open detail view, so the dropdown is fresh next time.
+    if (id !== 'member') {
+      setSelectedMemberId('')
+      setViewedMemberId('')
+    }
     if (id === 'finance') {
       loadFinance()
       loadMonthly()
@@ -119,6 +131,20 @@ export default function AdminOverviewPage({ branches }) {
           onClick={() => pickSubTab('overview')}
         >
           Overview
+        </button>
+        <button
+          type="button"
+          className={subTab === 'member' ? 'subtab active' : 'subtab'}
+          onClick={() => pickSubTab('member')}
+        >
+          Member Details
+        </button>
+        <button
+          type="button"
+          className={subTab === 'branchseats' ? 'subtab active' : 'subtab'}
+          onClick={() => pickSubTab('branchseats')}
+        >
+          Branch Seats
         </button>
         <button
           type="button"
@@ -250,6 +276,52 @@ export default function AdminOverviewPage({ branches }) {
             </>
           )}
         </>
+      )}
+
+      {subTab === 'member' && (
+        <>
+          {viewedMemberId ? (
+            <MemberDetailsView
+              member={members.find((m) => m.memberId === Number(viewedMemberId))}
+              branches={branches}
+              seats={seats}
+              onBack={() => setViewedMemberId('')}
+            />
+          ) : (
+            <>
+              <h2>Member details</h2>
+              <p className="hint">
+                Pick a member to see everything about them on one page — their books (currently
+                out and past history), fines paid and still due, and seat bookings (present and
+                past).
+              </p>
+              <div className="row">
+                <label style={{ flex: 1 }}>
+                  Select member
+                  <select value={selectedMemberId} onChange={(e) => setSelectedMemberId(e.target.value)}>
+                    <option value="">Select a member…</option>
+                    {members.map((m) => (
+                      <option key={m.memberId} value={m.memberId}>
+                        {m.fullName} (#{m.memberId}, {m.memberType})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  disabled={!selectedMemberId}
+                  onClick={() => selectedMemberId && setViewedMemberId(selectedMemberId)}
+                >
+                  View
+                </button>
+              </div>
+            </>
+          )}
+        </>
+      )}
+
+      {subTab === 'branchseats' && (
+        <BranchSeatsView branches={branches} seats={seats} bookings={bookings} />
       )}
 
       {subTab === 'finance' && (

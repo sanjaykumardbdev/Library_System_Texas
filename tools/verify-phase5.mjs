@@ -34,13 +34,21 @@ const wallet = load('wallets.json');
 const dailyReports = load('daily-reports.json');
 const copyById = new Map(copies.map((c) => [c.copyId, c]));
 const lendingBranches = branches.filter((b) => b.lending !== false);
+// Frozen test set vs live activity: the 31-day test data used members 1-20
+// only. Real members (memberId 21+, added through the app) sit on top of
+// it, so exact test-data counts below use the test subset, and live loans /
+// bookings get their own validity checks instead of breaking the counts.
+const testLoans = loans.filter((l) => l.memberId <= 20);
+const testBookings = seatBookings.filter((b) => b.memberId <= 20);
 
-// --- data state: renewal has no live loan to act on yet -------------------
+// --- data state: renewal now has live loans to act on --------------------
 check('no loan has renewed=true yet (all loans predate Phase 5)',
   loans.every((l) => l.renewed === undefined || l.renewed === false));
 const issuedNow = loans.filter((l) => l.status === 'ISSUED');
-check('no loan is currently ISSUED, so no live loan can be renewed against the checked-in data',
-  issuedNow.length === 0, `${issuedNow.length} issued`);
+check('ISSUED loans are live activity only (real members, due loan date + 7, not renewed)',
+  issuedNow.every((l) => l.memberId > 20 && !l.renewed &&
+    l.dueDate === addDays(l.loanDate, 7) && l.returnDate === null),
+  `${issuedNow.length} issued`);
 
 // --- renewal rule: source -------------------------------------------------
 const loanJava = readSrc('backend/src/main/java/com/librarytexas/model/Loan.java');
@@ -127,10 +135,10 @@ for (let i = 0; i < activeBookings.length && !overlap; i++) {
 }
 check('no overlapping ACTIVE bookings on the same seat + date (reading 2h, computer 1h)',
   !overlap, `${activeBookings.length} active bookings`);
-check('seat bookings are all 2-hour reading bookings (25/day in the test data)',
-  seatBookings.every((b) => b.durationHours === 2)
-    && seatBookings.filter((b) => b.status === 'ACTIVE').length === 775,
-  `${seatBookings.length} bookings`);
+check('test seat bookings are all 2-hour reading bookings (25/day in the test data)',
+  testBookings.every((b) => b.durationHours === 2)
+    && testBookings.filter((b) => b.status === 'ACTIVE').length === 775,
+  `${testBookings.length} test bookings + ${seatBookings.length - testBookings.length} live`);
 
 // --- member wallet + monthly finance totals match wallets.json -----------
 const walletTotal = wallet.reduce((n, e) => n + e.fineAmount, 0);
@@ -164,9 +172,9 @@ check('each month\'s per-branch sums add to that month\'s total',
 
 // --- branch comparison: per-branch loan totals ---------------------------
 const perBranchLoans = new Map();
-for (const l of loans) perBranchLoans.set(l.borrowBranchId, (perBranchLoans.get(l.borrowBranchId) || 0) + 1);
+for (const l of testLoans) perBranchLoans.set(l.borrowBranchId, (perBranchLoans.get(l.borrowBranchId) || 0) + 1);
 const branchLoanSum = [...perBranchLoans.values()].reduce((n, v) => n + v, 0);
-check('per-branch loan totals add to 1,266 loans',
+check('per-branch test loan totals add to 1,266 loans',
   branchLoanSum === 1266 && lendingBranches.every((b) => (perBranchLoans.get(b.branchId) || 0) > 0),
   lendingBranches.map((b) => `${b.branchName} ${perBranchLoans.get(b.branchId) || 0}`).join(', '));
 const topBookOk = lendingBranches.every((b) => {
