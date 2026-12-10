@@ -27005,5 +27005,444 @@
       "computerHours": 0,
       "copiesLost": 0
     }
+  },
+  {
+    "date": "2026-12-10",
+    "generatedAt": "2026-12-10T20:00:00",
+    "returns": [
+      {
+        "loanId": 1281,
+        "memberId": 10,
+        "memberName": "Member 10",
+        "bookTitle": "Book Title 45",
+        "copyId": 224,
+        "borrowBranchId": 1,
+        "borrowBranchName": "Irving",
+        "returnBranchId": 5,
+        "returnBranchName": "Central Park",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1291,
+        "memberId": 12,
+        "memberName": "Member 12",
+        "bookTitle": "Book Title 22",
+        "copyId": 106,
+        "borrowBranchId": 2,
+        "borrowBranchName": "Ranchview",
+        "returnBranchId": 2,
+        "returnBranchName": "Ranchview",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1295,
+        "memberId": 7,
+        "memberName": "Member 7",
+        "bookTitle": "Book Title 50",
+        "copyId": 249,
+        "borrowBranchId": 2,
+        "borrowBranchName": "Ranchview",
+        "returnBranchId": 3,
+        "returnBranchName": "MacArthur",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1305,
+        "memberId": 19,
+        "memberName": "Member 19",
+        "bookTitle": "Book Title 13",
+        "copyId": 62,
+        "borrowBranchId": 3,
+        "borrowBranchName": "MacArthur",
+        "returnBranchId": 4,
+        "returnBranchName": "Louise Valley",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1314,
+        "memberId": 2,
+        "memberName": "Member 2",
+        "bookTitle": "Book Title 11",
+        "copyId": 54,
+        "borrowBranchId": 4,
+        "borrowBranchName": "Louise Valley",
+        "returnBranchId": 2,
+        "returnBranchName": "Ranchview",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1316,
+        "memberId": 2,
+        "memberName": "Member 2",
+        "bookTitle": "Book Title 31",
+        "copyId": 154,
+        "borrowBranchId": 4,
+        "borrowBranchName": "Louise Valley",
+        "returnBranchId": 3,
+        "returnBranchName": "MacArthur",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1319,
+        "memberId": 3,
+        "memberName": "Member 3",
+        "bookTitle": "Book Title 44",
+        "copyId": 216,
+        "borrowBranchId": 4,
+        "borrowBranchName": "Louise Valley",
+        "returnBranchId": 4,
+        "returnBranchName": "Louise Valley",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1327,
+        "memberId": 14,
+        "memberName": "Member 14",
+        "bookTitle": "Book Title 27",
+        "copyId": 134,
+        "borrowBranchId": 5,
+        "borrowBranchName": "Central Park",
+        "returnBranchId": 3,
+        "returnBranchName": "MacArthur",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1330,
+        "memberId": 8,
+        "memberName": "Member 8",
+        "bookTitle": "Book Title 21",
+        "copyId": 101,
+        "borrowBranchId": 5,
+        "borrowBranchName": "Central Park",
+        "returnBranchId": 5,
+        "returnBranchName": "Central Park",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1334,
+        "memberId": 16,
+        "memberName": "Member 16",
+        "bookTitle": "Book Title 12",
+        "copyId": 56,
+        "borrowBranchId": 5,
+        "borrowBranchName": "Central Park",
+        "returnBranchId": 4,
+        "returnBranchName": "Louise Valley",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1335,
+        "memberId": 13,
+        "memberName": "Member 13",
+        "bookTitle": "Book Title 17",
+        "copyId": 83,
+        "borrowBranchId": 5,
+        "borrowBranchName": "Central Park",
+        "returnBranchId": 5,
+        "returnBranchName": "Central Park",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      },
+      {
+        "loanId": 1336,
+        "memberId": 13,
+        "memberName": "Member 13",
+        "bookTitle": "Book Title 44",
+        "copyId": 218,
+        "borrowBranchId": 5,
+        "borrowBranchName": "Central Park",
+        "returnBranchId": 1,
+        "returnBranchName": "Irving",
+        "loanDate": "2026-12-10",
+        "dueDate": "2026-12-17",
+        "returnDate": "2026-12-10",
+        "fine": 0
+      }
+    ],
+    "lost": [],
+    "branchCollections": [
+      {
+        "branchId": 1,
+        "branchName": "Irving",
+        "totalCopies": 56,
+        "availableCopies": 38,
+        "issuedCopies": 17,
+        "lostCopies": 1
+      },
+      {
+        "branchId": 2,
+        "branchName": "Ranchview",
+        "totalCopies": 46,
+        "availableCopies": 36,
+        "issuedCopies": 9,
+        "lostCopies": 1
+      },
+      {
+        "branchId": 3,
+        "branchName": "MacArthur",
+        "totalCopies": 67,
+        "availableCopies": 54,
+        "issuedCopies": 12,
+        "lostCopies": 1
+      },
+      {
+        "branchId": 4,
+        "branchName": "Louise Valley",
+        "totalCopies": 45,
+        "availableCopies": 34,
+        "issuedCopies": 10,
+        "lostCopies": 1
+      },
+      {
+        "branchId": 5,
+        "branchName": "Central Park",
+        "totalCopies": 36,
+        "availableCopies": 28,
+        "issuedCopies": 8,
+        "lostCopies": 0
+      }
+    ],
+    "memberUsage": [
+      {
+        "memberId": 1,
+        "memberName": "Member 1",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 5,
+        "booksReturned": 0,
+        "readingSeatHours": 4,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 2,
+        "memberName": "Member 2",
+        "memberType": "STUDENT",
+        "booksBorrowed": 3,
+        "booksReturned": 2,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 3,
+        "memberName": "Member 3",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 3,
+        "booksReturned": 1,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 4,
+        "memberName": "Member 4",
+        "memberType": "STUDENT",
+        "booksBorrowed": 5,
+        "booksReturned": 0,
+        "readingSeatHours": 4,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 5,
+        "memberName": "Member 5",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 3,
+        "booksReturned": 0,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 6,
+        "memberName": "Member 6",
+        "memberType": "STUDENT",
+        "booksBorrowed": 2,
+        "booksReturned": 0,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 7,
+        "memberName": "Member 7",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 3,
+        "booksReturned": 1,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 8,
+        "memberName": "Member 8",
+        "memberType": "STUDENT",
+        "booksBorrowed": 3,
+        "booksReturned": 1,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 9,
+        "memberName": "Member 9",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 2,
+        "booksReturned": 0,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 10,
+        "memberName": "Member 10",
+        "memberType": "STUDENT",
+        "booksBorrowed": 3,
+        "booksReturned": 1,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 11,
+        "memberName": "Member 11",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 2,
+        "booksReturned": 0,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 12,
+        "memberName": "Member 12",
+        "memberType": "STUDENT",
+        "booksBorrowed": 2,
+        "booksReturned": 1,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 13,
+        "memberName": "Member 13",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 5,
+        "booksReturned": 2,
+        "readingSeatHours": 4,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 14,
+        "memberName": "Member 14",
+        "memberType": "STUDENT",
+        "booksBorrowed": 6,
+        "booksReturned": 1,
+        "readingSeatHours": 4,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 15,
+        "memberName": "Member 15",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 2,
+        "booksReturned": 0,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 16,
+        "memberName": "Member 16",
+        "memberType": "STUDENT",
+        "booksBorrowed": 2,
+        "booksReturned": 1,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 17,
+        "memberName": "Member 17",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 0,
+        "booksReturned": 0,
+        "readingSeatHours": 0,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 18,
+        "memberName": "Member 18",
+        "memberType": "STUDENT",
+        "booksBorrowed": 2,
+        "booksReturned": 0,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 19,
+        "memberName": "Member 19",
+        "memberType": "PROFESSIONAL",
+        "booksBorrowed": 2,
+        "booksReturned": 1,
+        "readingSeatHours": 2,
+        "computerHours": 0,
+        "finesAccrued": 0
+      },
+      {
+        "memberId": 20,
+        "memberName": "Member 20",
+        "memberType": "STUDENT",
+        "booksBorrowed": 5,
+        "booksReturned": 0,
+        "readingSeatHours": 4,
+        "computerHours": 0,
+        "finesAccrued": 0
+      }
+    ],
+    "totals": {
+      "booksBorrowed": 60,
+      "booksReturned": 12,
+      "finesAccrued": 0,
+      "readingSeatHours": 48,
+      "computerHours": 0,
+      "copiesLost": 0
+    }
   }
 ]

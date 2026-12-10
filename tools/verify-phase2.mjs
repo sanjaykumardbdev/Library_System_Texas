@@ -1,7 +1,9 @@
 // Verification for Library System Texas Phase 3 (file keeps its old name verify-phase2.mjs). Run: node tools/verify-phase2.mjs
 // Checks the generated 31-day test transactions (tools/generate-test-transactions.mjs),
 // the end-of-day reports, the LOST flow, the single-day generator mode, and
-// the Phase 3 Java + frontend code.
+// the Phase 3 Java + frontend code. From Dec 10 the daily 4:00 AM automation
+// adds one generated day at a time; the window checks below extend to the
+// latest generated day while the backfill design checks stay scoped to Nov 9–Dec 9.
 // The Java backend itself cannot be compiled on this VM (no Java/Maven),
 // so the backend checks below are source-level; the first `mvn spring-boot:run`
 // on Windows is the real backend test.
@@ -61,22 +63,37 @@ const dates = Array.from({ length: 31 }, (_, i) => addDays('2026-11-09', i));
 const testMembers = members.filter((m) => m.memberId <= 20);
 const testLoans = loans.filter((l) => l.memberId <= 20);
 const testBookings = seatBookings.filter((b) => b.memberId <= 20);
-const liveLoans = loans.filter((l) => l.status === 'ISSUED');
+// Live activity = real members (21+) with books still out. Test loans that
+// are still out belong to the daily automation (from Dec 10), not to live
+// use — they have a planned return in simulation-state.json.
+const liveLoans = loans.filter((l) => l.memberId > 20 && l.status === 'ISSUED');
+const issuedTestLoans = testLoans.filter((l) => l.status === 'ISSUED');
 const liveBookings = seatBookings.filter((b) => b.memberId > 20);
 const liveCopyIds = new Set(liveLoans.map((l) => l.copyId));
+// The backfill covers Nov 9–Dec 9 (frozen); the daily 4:00 AM automation
+// adds one generated day at a time from Dec 10. `dates` is the frozen
+// window; `allDates` runs Nov 9 through the latest generated day, and the
+// window checks below use whichever one the design actually promises.
+const lastDate = dailyReports[dailyReports.length - 1].date;
+const allDates = Array.from({ length: daysBetween('2026-11-09', lastDate) + 1 }, (_, i) => addDays('2026-11-09', i));
+const simState = load('simulation-state.json');
+const simLoanIds = new Set(simState.map((e) => e.loanId));
 
-// --- 31-day window ------------------------------------------------------
-check('test loans span Nov 9-Dec 9 only',
-  testLoans.every((l) => l.loanDate >= '2026-11-09' && l.loanDate <= '2026-12-09') &&
-  testLoans.every((l) => l.returnDate >= '2026-11-09' && l.returnDate <= '2026-12-09'),
-  `${testLoans.length} test loans + ${liveLoans.length} live`);
-check('every day Nov 9-Dec 9 has borrows',
-  dates.every((d) => loans.some((l) => l.loanDate === d)));
-check('daily-reports.json has 31 entries Nov 9-Dec 9',
-  dailyReports.length === 31 &&
-  JSON.stringify(dailyReports.map((r) => r.date)) === JSON.stringify(dates));
-check('every test loan is closed (RETURNED or LOST), none still ISSUED',
-  testLoans.every((l) => l.status === 'RETURNED' || l.status === 'LOST'));
+// --- test window: frozen backfill + daily automation --------------------
+check('test loans span Nov 9 through the latest generated day',
+  testLoans.every((l) => l.loanDate >= '2026-11-09' && l.loanDate <= lastDate) &&
+  testLoans.filter((l) => l.returnDate !== null)
+    .every((l) => l.returnDate >= '2026-11-09' && l.returnDate <= lastDate),
+  `${testLoans.length} test loans + ${liveLoans.length} live ISSUED`);
+check('every day Nov 9 through latest has borrows',
+  allDates.every((d) => loans.some((l) => l.loanDate === d)));
+check('daily-reports.json has one entry per day Nov 9 through latest',
+  dailyReports.length === allDates.length &&
+  JSON.stringify(dailyReports.map((r) => r.date)) === JSON.stringify(allDates));
+check('every test loan is closed, except loans not yet due (planned return in simulation-state)',
+  testLoans.every((l) => (l.status === 'RETURNED' || l.status === 'LOST') ||
+    (l.status === 'ISSUED' && l.dueDate >= lastDate && simLoanIds.has(l.loanId))),
+  `${issuedTestLoans.length} test loans still out`);
 check('live loans are ISSUED, due loan date + 7, no return date yet',
   liveLoans.every((l) => l.returnDate === null && l.dueDate === addDays(l.loanDate, 7) &&
     memberById(l.memberId) && copyById.has(l.copyId)),
@@ -85,8 +102,12 @@ check('live loans are ISSUED, due loan date + 7, no return date yet',
 // --- sessions: 5 users per branch, 25 sessions/day -----------------------
 // Sessions are not stored as entities; they are visible in the seat
 // bookings (one 2-hour reading seat per session) and in the borrows.
-check('25 test seat bookings per day (one per session)',
-  dates.every((d) => testBookings.filter((b) => b.date === d).length === 25),
+check('25 test seat bookings per day in the backfill; 20–25 on later generated days',
+  dates.every((d) => testBookings.filter((b) => b.date === d).length === 25) &&
+  allDates.filter((d) => d > '2026-12-09').every((d) => {
+    const n = testBookings.filter((b) => b.date === d).length;
+    return n >= 20 && n <= 25;
+  }),
   `${testBookings.length} test + ${liveBookings.length} live`);
 check('each day, 5 distinct test members per branch in the seat bookings',
   dates.every((d) => lendingBranches.every((b) =>
@@ -116,9 +137,14 @@ check('each day, borrows happen at every branch on most days',
 const returned = testLoans.filter((l) => l.status === 'RETURNED');
 const late = returned.filter((l) => l.returnDate > l.dueDate);
 const onTime = returned.filter((l) => l.returnDate <= l.dueDate);
-check('50/50 on-time/late split (within 1 loan)',
-  Math.abs(late.length - onTime.length) <= 1,
-  `${onTime.length} on time, ${late.length} late of ${returned.length} returned`);
+// The 50/50 design holds for the backfill; single-day runs return some
+// loans the same day (always on time), so later days are excluded here.
+const returnedFrozen = testLoans.filter((l) => l.status === 'RETURNED' && l.loanDate <= '2026-12-09');
+const lateFrozen = returnedFrozen.filter((l) => l.returnDate > l.dueDate);
+const onTimeFrozen = returnedFrozen.filter((l) => l.returnDate <= l.dueDate);
+check('50/50 on-time/late split in the backfill (within 1 loan)',
+  Math.abs(lateFrozen.length - onTimeFrozen.length) <= 1,
+  `${onTimeFrozen.length} on time, ${lateFrozen.length} late of ${returnedFrozen.length} returned`);
 check('every late return fine = $1 x days late',
   late.every((l) => l.fine === fineOf(l)),
   `total late fines $${late.reduce((n, l) => n + l.fine, 0)}`);
@@ -126,7 +152,7 @@ check('every on-time return fine = $0', onTime.every((l) => l.fine === 0));
 check('every loan due date is loan date + 7 days',
   loans.every((l) => l.dueDate === addDays(l.loanDate, 7)));
 check('every test loan return is on/after its loan date',
-  testLoans.every((l) => l.returnDate >= l.loanDate));
+  testLoans.every((l) => l.returnDate === null || l.returnDate >= l.loanDate));
 
 // --- cross-branch returns ------------------------------------------------
 const cross = returned.filter((l) => l.returnBranchId !== l.borrowBranchId);
@@ -154,6 +180,16 @@ for (const loan of testLoans) {
 const lostCopies = copies.filter((c) => c.status === 'LOST');
 for (const c of lostCopies) events.push({ date: c.lostDate, seq: 100000 + c.copyId, kind: 'lost', copy: c });
 events.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.seq - b.seq));
+// Live loans (real members) also move copies. The backfill reports (through
+// Dec 9) were written before any live activity existed, so their snapshots
+// stay test-only; reports from Dec 10 are written by the daily generator
+// from the live copies file, so their snapshots include live loans.
+const liveEvents = [];
+for (const loan of loans.filter((l) => l.memberId > 20)) {
+  liveEvents.push({ date: loan.loanDate, seq: loan.loanId * 2, kind: 'issue', loan });
+  if (loan.status === 'RETURNED') liveEvents.push({ date: loan.returnDate, seq: loan.loanId * 2 + 1, kind: 'return', loan });
+}
+liveEvents.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.seq - b.seq));
 let doubleIssue = 0;
 let badReturnBranch = 0;
 for (const ev of events) {
@@ -179,16 +215,17 @@ for (const ev of events) {
 }
 check('no copy was double-issued (replay)', doubleIssue === 0, `${doubleIssue} problems`);
 check('returns move the copy to the return branch (replay)', badReturnBranch === 0);
-check('copies ISSUED in the file are exactly the live loans’ copies',
-  copies.filter((c) => c.status === 'ISSUED').length === liveLoans.length &&
-  copies.filter((c) => c.status === 'ISSUED').every((c) => liveCopyIds.has(c.copyId)),
-  `${liveLoans.length} live ISSUED copies`);
+const replayIssued = [...replayById.values()].filter((c) => c.status === 'ISSUED');
+check('copies ISSUED in the file are the live loans’ copies plus the test loans still out (replay)',
+  copies.filter((c) => c.status === 'ISSUED').length === liveLoans.length + replayIssued.length &&
+  copies.filter((c) => c.status === 'ISSUED').every((c) => liveCopyIds.has(c.copyId) || replayById.get(c.copyId)?.status === 'ISSUED'),
+  `${copies.filter((c) => c.status === 'ISSUED').length} ISSUED copies (${liveLoans.length} live + ${replayIssued.length} test)`);
 check('replayed final copy state matches book-copies.json (excluding live ISSUED copies)',
   copies.every((c) => liveCopyIds.has(c.copyId) || canon(replayById.get(c.copyId)) === canon(c)));
-check('all copies AVAILABLE except LOST ones and live ISSUED ones at end of window',
-  copies.every((c) => c.status === 'AVAILABLE' || c.status === 'LOST' || liveCopyIds.has(c.copyId)) &&
+check('all copies AVAILABLE except LOST ones and loans still out (live + test, per replay)',
+  copies.every((c) => c.status === 'AVAILABLE' || c.status === 'LOST' || liveCopyIds.has(c.copyId) || replayById.get(c.copyId)?.status === 'ISSUED') &&
   copies.filter((c) => c.status === 'LOST').length === lostCopies.length,
-  `${copies.filter((c) => c.status === 'AVAILABLE').length} available, ${lostCopies.length} lost, ${liveLoans.length} live ISSUED`);
+  `${copies.filter((c) => c.status === 'AVAILABLE').length} available, ${lostCopies.length} lost, ${liveLoans.length} live ISSUED, ${replayIssued.length} test ISSUED`);
 check('every loan references a real copy/member/book',
   loans.every((l) => copyById.has(l.copyId) && memberById(l.memberId) &&
     bookById(copyById.get(l.copyId).bookId)));
@@ -222,7 +259,13 @@ check('LOST copies are not counted as available anywhere',
 
 // --- seat bookings -------------------------------------------------------
 const readingSeats = seats.filter((s) => s.type === 'READING');
-check('775 test seat bookings (25/day x 31 days)', testBookings.length === 775, `${testBookings.length} test + ${liveBookings.length} live`);
+check('775 test seat bookings in the backfill (25/day x 31 days), 20–25/day after',
+  testBookings.filter((b) => b.date <= '2026-12-09').length === 775 &&
+  allDates.filter((d) => d > '2026-12-09').every((d) => {
+    const n = testBookings.filter((b) => b.date === d).length;
+    return n >= 20 && n <= 25;
+  }),
+  `${testBookings.length} test + ${liveBookings.length} live`);
 check('every test seat booking is READING, 2 hours, ACTIVE',
   testBookings.every((b) => {
     const seat = seats.find((s) => s.seatId === b.seatId);
@@ -276,9 +319,14 @@ function expectedReport(date) {
       };
     });
   // End-of-day copy snapshot for this date: replay events with date <= day.
+  // Reports after the backfill window also replay live loans (see above),
+  // because the daily generator writes their collections from the live file.
+  const snapEvents = date > '2026-12-09'
+    ? [...events, ...liveEvents].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.seq - b.seq))
+    : events;
   const snap = baselineCopies();
   const snapById = new Map(snap.map((c) => [c.copyId, c]));
-  for (const ev of events) {
+  for (const ev of snapEvents) {
     if (ev.date > date) break;
     if (ev.kind === 'issue') snapById.get(ev.loan.copyId).status = 'ISSUED';
     else if (ev.kind === 'return') {
@@ -337,10 +385,10 @@ for (const report of dailyReports) {
   const expected = expectedReport(report.date);
   if (canon(report) !== canon(expected)) reportMismatches.push(report.date);
 }
-check('daily reports match the generated transactions (all 31)',
+check('daily reports match the generated transactions (all days)',
   reportMismatches.length === 0,
   reportMismatches.length ? `mismatch on: ${reportMismatches.join(', ')}` : '');
-check('report totals add up across the 31 days',
+check('report totals add up across all days',
   dailyReports.reduce((n, r) => n + r.totals.booksBorrowed, 0) === testLoans.length &&
   dailyReports.reduce((n, r) => n + r.totals.booksReturned, 0) === returned.length &&
   dailyReports.reduce((n, r) => n + r.totals.copiesLost, 0) === lostCopies.length);
@@ -355,9 +403,10 @@ check('generator keeps planned returns in simulation-state.json',
   /simulation-state\.json/.test(generatorSrc) && /plannedReturnDate/.test(generatorSrc));
 check('generator refuses to generate the same day twice',
   /already has generated data/.test(generatorSrc));
-const simState = load('simulation-state.json');
-check('simulation-state.json is empty after the backfill (nothing outstanding)',
-  Array.isArray(simState) && simState.length === 0,
+check('simulation-state holds planned returns for exactly the test loans still out',
+  Array.isArray(simState) && simState.length === issuedTestLoans.length &&
+  simState.every((e) => issuedTestLoans.some((l) => l.loanId === e.loanId)) &&
+  issuedTestLoans.every((l) => simLoanIds.has(l.loanId)),
   `${simState.length} entries`);
 function readJavaTree(dir) {
   let out = '';

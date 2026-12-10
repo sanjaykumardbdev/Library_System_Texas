@@ -40,14 +40,20 @@ const lendingBranches = branches.filter((b) => b.lending !== false);
 // bookings get their own validity checks instead of breaking the counts.
 const testLoans = loans.filter((l) => l.memberId <= 20);
 const testBookings = seatBookings.filter((b) => b.memberId <= 20);
+// The backfill covers Nov 9–Dec 9; the daily 4:00 AM automation adds one
+// generated day at a time from Dec 10, so counts below are window-aware.
+const simState = load('simulation-state.json');
+const simLoanIds = new Set(simState.map((e) => e.loanId));
+const lastDate = dailyReports[dailyReports.length - 1].date;
+const laterDates = dailyReports.map((r) => r.date).filter((d) => d > '2026-12-09');
 
 // --- data state: renewal now has live loans to act on --------------------
 check('no loan has renewed=true yet (all loans predate Phase 5)',
   loans.every((l) => l.renewed === undefined || l.renewed === false));
 const issuedNow = loans.filter((l) => l.status === 'ISSUED');
-check('ISSUED loans are live activity only (real members, due loan date + 7, not renewed)',
-  issuedNow.every((l) => l.memberId > 20 && !l.renewed &&
-    l.dueDate === addDays(l.loanDate, 7) && l.returnDate === null),
+check('ISSUED loans are live activity or test loans not yet due (planned return in simulation-state)',
+  issuedNow.every((l) => !l.renewed && l.dueDate === addDays(l.loanDate, 7) && l.returnDate === null &&
+    (l.memberId > 20 || simLoanIds.has(l.loanId))),
   `${issuedNow.length} issued`);
 
 // --- renewal rule: source -------------------------------------------------
@@ -135,9 +141,13 @@ for (let i = 0; i < activeBookings.length && !overlap; i++) {
 }
 check('no overlapping ACTIVE bookings on the same seat + date (reading 2h, computer 1h)',
   !overlap, `${activeBookings.length} active bookings`);
-check('test seat bookings are all 2-hour reading bookings (25/day in the test data)',
+check('test seat bookings are all 2-hour reading bookings (25/day in the backfill, 20–25/day after)',
   testBookings.every((b) => b.durationHours === 2)
-    && testBookings.filter((b) => b.status === 'ACTIVE').length === 775,
+    && testBookings.filter((b) => b.date <= '2026-12-09').length === 775
+    && laterDates.every((d) => {
+      const n = testBookings.filter((b) => b.date === d).length;
+      return n >= 20 && n <= 25;
+    }),
   `${testBookings.length} test bookings + ${seatBookings.length - testBookings.length} live`);
 
 // --- member wallet + monthly finance totals match wallets.json -----------
@@ -174,8 +184,8 @@ check('each month\'s per-branch sums add to that month\'s total',
 const perBranchLoans = new Map();
 for (const l of testLoans) perBranchLoans.set(l.borrowBranchId, (perBranchLoans.get(l.borrowBranchId) || 0) + 1);
 const branchLoanSum = [...perBranchLoans.values()].reduce((n, v) => n + v, 0);
-check('per-branch test loan totals add to 1,266 loans',
-  branchLoanSum === 1266 && lendingBranches.every((b) => (perBranchLoans.get(b.branchId) || 0) > 0),
+check('per-branch test loan totals add to all test loans',
+  branchLoanSum === testLoans.length && lendingBranches.every((b) => (perBranchLoans.get(b.branchId) || 0) > 0),
   lendingBranches.map((b) => `${b.branchName} ${perBranchLoans.get(b.branchId) || 0}`).join(', '));
 const topBookOk = lendingBranches.every((b) => {
   const counts = {};
@@ -198,13 +208,21 @@ const topMemberOk = lendingBranches.every((b) => {
 check('every branch has a most-active member (loans > 0)', topMemberOk);
 
 // --- end-of-day totals: chart source -------------------------------------
-check('31 daily reports (Nov 9–Dec 9, 2026)', dailyReports.length === 31, `${dailyReports.length}`);
+const reportDates = dailyReports.map((r) => r.date);
+const expectedDates = [];
+for (let d = new Date('2026-11-09T12:00:00'); d <= new Date(lastDate + 'T12:00:00'); d.setDate(d.getDate() + 1)) expectedDates.push(d.toISOString().slice(0, 10));
+check('one daily report per day Nov 9 through latest',
+  JSON.stringify(reportDates) === JSON.stringify(expectedDates),
+  `${dailyReports.length} reports through ${lastDate}`);
 const sumBorrowed = dailyReports.reduce((n, r) => n + r.totals.booksBorrowed, 0);
 const sumReturned = dailyReports.reduce((n, r) => n + r.totals.booksReturned, 0);
 const sumFines = dailyReports.reduce((n, r) => n + r.totals.finesAccrued, 0);
 const sumLost = dailyReports.reduce((n, r) => n + r.totals.copiesLost, 0);
-check('daily-report totals: 1,266 borrowed, 1,262 returned, $939 fines accrued, 4 lost',
-  sumBorrowed === 1266 && sumReturned === 1262 && sumFines === 939 && sumLost === 4,
+const returnedTest = testLoans.filter((l) => l.status === 'RETURNED').length;
+const lostTest = testLoans.filter((l) => l.status === 'LOST');
+const finesTest = testLoans.filter((l) => l.status !== 'ISSUED').reduce((n, l) => n + l.fine, 0);
+check('daily-report totals match the test loans',
+  sumBorrowed === testLoans.length && sumReturned === returnedTest && sumFines === finesTest && sumLost === lostTest.length,
   `borrowed ${sumBorrowed}, returned ${sumReturned}, fines $${sumFines}, lost ${sumLost}`);
 
 // --- README + data model --------------------------------------------------

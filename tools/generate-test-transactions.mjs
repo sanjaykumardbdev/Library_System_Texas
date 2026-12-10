@@ -199,7 +199,12 @@ function baselineCopies() {
 // a 5th user — the round-1 member of the next branch, who is not already
 // at this branch.
 function pickSessions(rng) {
-  const m = rng.shuffle(members);
+  // Test sessions use members 1–20 only. Member 21+ are live accounts
+  // created through the app (e.g. Sanjay Kumar, member 21) and must never
+  // be dealt a test session — members.json now holds 21 members, so the
+  // shuffle pool has to be filtered, not taken whole.
+  const testMembers = members.filter((m) => m.memberId <= 20);
+  const m = rng.shuffle(testMembers);
   const sessions = [];
   for (let b = 0; b < lendingBranches.length; b++) {
     for (let r = 0; r < 4; r++) {
