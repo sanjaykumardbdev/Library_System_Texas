@@ -24,24 +24,6 @@
     "late": true
   },
   {
-    "loanId": 1284,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 1,
-    "late": true
-  },
-  {
-    "loanId": 1285,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 1,
-    "late": true
-  },
-  {
-    "loanId": 1286,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 5,
-    "late": true
-  },
-  {
     "loanId": 1287,
     "plannedReturnDate": "2026-12-19",
     "plannedReturnBranchId": 1,
@@ -78,63 +60,9 @@
     "late": true
   },
   {
-    "loanId": 1297,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 5,
-    "late": true
-  },
-  {
-    "loanId": 1301,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 3,
-    "late": true
-  },
-  {
-    "loanId": 1302,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 5,
-    "late": true
-  },
-  {
-    "loanId": 1304,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 3,
-    "late": true
-  },
-  {
-    "loanId": 1306,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 3,
-    "late": true
-  },
-  {
-    "loanId": 1308,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 3,
-    "late": true
-  },
-  {
     "loanId": 1309,
     "plannedReturnDate": "2026-12-19",
     "plannedReturnBranchId": 2,
-    "late": true
-  },
-  {
-    "loanId": 1310,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 3,
-    "late": true
-  },
-  {
-    "loanId": 1312,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 4,
-    "late": true
-  },
-  {
-    "loanId": 1313,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 4,
     "late": true
   },
   {
@@ -144,21 +72,9 @@
     "late": true
   },
   {
-    "loanId": 1318,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 1,
-    "late": true
-  },
-  {
     "loanId": 1321,
     "plannedReturnDate": "2026-12-19",
     "plannedReturnBranchId": 2,
-    "late": true
-  },
-  {
-    "loanId": 1322,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 1,
     "late": true
   },
   {
@@ -177,24 +93,6 @@
     "loanId": 1326,
     "plannedReturnDate": "2026-12-19",
     "plannedReturnBranchId": 5,
-    "late": true
-  },
-  {
-    "loanId": 1329,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 5,
-    "late": true
-  },
-  {
-    "loanId": 1332,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 1,
-    "late": true
-  },
-  {
-    "loanId": 1337,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 1,
     "late": true
   },
   {
@@ -1128,12 +1026,6 @@
     "late": true
   },
   {
-    "loanId": 1653,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 5,
-    "late": false
-  },
-  {
     "loanId": 1654,
     "plannedReturnDate": "2026-12-24",
     "plannedReturnBranchId": 2,
@@ -1164,12 +1056,6 @@
     "late": true
   },
   {
-    "loanId": 1661,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 2,
-    "late": false
-  },
-  {
     "loanId": 1663,
     "plannedReturnDate": "2026-12-25",
     "plannedReturnBranchId": 2,
@@ -1188,18 +1074,6 @@
     "late": true
   },
   {
-    "loanId": 1667,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 3,
-    "late": false
-  },
-  {
-    "loanId": 1668,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 5,
-    "late": false
-  },
-  {
     "loanId": 1670,
     "plannedReturnDate": "2026-12-25",
     "plannedReturnBranchId": 4,
@@ -1210,12 +1084,6 @@
     "plannedReturnDate": "2026-12-24",
     "plannedReturnBranchId": 5,
     "late": true
-  },
-  {
-    "loanId": 1672,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 1,
-    "late": false
   },
   {
     "loanId": 1673,
@@ -1270,12 +1138,6 @@
     "plannedReturnDate": "2026-12-25",
     "plannedReturnBranchId": 5,
     "late": true
-  },
-  {
-    "loanId": 1686,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 5,
-    "late": false
   },
   {
     "loanId": 1687,
@@ -1392,12 +1254,6 @@
     "late": true
   },
   {
-    "loanId": 1708,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 3,
-    "late": false
-  },
-  {
     "loanId": 1709,
     "plannedReturnDate": "2026-12-26",
     "plannedReturnBranchId": 3,
@@ -1410,21 +1266,165 @@
     "late": true
   },
   {
-    "loanId": 1711,
-    "plannedReturnDate": "2026-12-18",
+    "loanId": 1715,
+    "plannedReturnDate": "2026-12-19",
+    "plannedReturnBranchId": 5,
+    "late": false
+  },
+  {
+    "loanId": 1719,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 1,
+    "late": true
+  },
+  {
+    "loanId": 1720,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 1,
+    "late": true
+  },
+  {
+    "loanId": 1721,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 3,
+    "late": true
+  },
+  {
+    "loanId": 1722,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 1,
+    "late": true
+  },
+  {
+    "loanId": 1723,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 2,
+    "late": true
+  },
+  {
+    "loanId": 1724,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 3,
+    "late": true
+  },
+  {
+    "loanId": 1726,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1727,
+    "plannedReturnDate": "2026-12-19",
+    "plannedReturnBranchId": 1,
+    "late": false
+  },
+  {
+    "loanId": 1728,
+    "plannedReturnDate": "2026-12-19",
     "plannedReturnBranchId": 4,
     "late": false
   },
   {
-    "loanId": 1713,
-    "plannedReturnDate": "2026-12-18",
-    "plannedReturnBranchId": 2,
+    "loanId": 1731,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1732,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1733,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 1,
+    "late": true
+  },
+  {
+    "loanId": 1734,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 3,
+    "late": true
+  },
+  {
+    "loanId": 1735,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 3,
+    "late": true
+  },
+  {
+    "loanId": 1736,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1737,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1738,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 4,
+    "late": true
+  },
+  {
+    "loanId": 1739,
+    "plannedReturnDate": "2026-12-19",
+    "plannedReturnBranchId": 5,
     "late": false
   },
   {
-    "loanId": 1714,
-    "plannedReturnDate": "2026-12-18",
+    "loanId": 1740,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1741,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1742,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1743,
+    "plannedReturnDate": "2026-12-20",
     "plannedReturnBranchId": 1,
     "late": false
+  },
+  {
+    "loanId": 1744,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1745,
+    "plannedReturnDate": "2026-12-27",
+    "plannedReturnBranchId": 5,
+    "late": true
+  },
+  {
+    "loanId": 1746,
+    "plannedReturnDate": "2026-12-20",
+    "plannedReturnBranchId": 5,
+    "late": false
+  },
+  {
+    "loanId": 1747,
+    "plannedReturnDate": "2026-12-26",
+    "plannedReturnBranchId": 5,
+    "late": true
   }
 ]
