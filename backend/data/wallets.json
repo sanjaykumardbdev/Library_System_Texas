@@ -6311,6 +6311,46 @@
   },
   {
     "walletEntryId": 632,
+    "loanId": 1276,
+    "copyId": 126,
+    "bookId": 26,
+    "memberId": 13,
+    "branchId": 1,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 633,
+    "loanId": 1277,
+    "copyId": 11,
+    "bookId": 3,
+    "memberId": 13,
+    "branchId": 4,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 634,
+    "loanId": 1282,
+    "copyId": 149,
+    "bookId": 30,
+    "memberId": 10,
+    "branchId": 1,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 635,
+    "loanId": 1283,
+    "copyId": 206,
+    "bookId": 42,
+    "memberId": 6,
+    "branchId": 3,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 636,
     "loanId": 1284,
     "copyId": 29,
     "bookId": 6,
@@ -6320,7 +6360,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 633,
+    "walletEntryId": 637,
     "loanId": 1285,
     "copyId": 100,
     "bookId": 20,
@@ -6330,7 +6370,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 634,
+    "walletEntryId": 638,
     "loanId": 1286,
     "copyId": 122,
     "bookId": 25,
@@ -6340,7 +6380,67 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 635,
+    "walletEntryId": 639,
+    "loanId": 1287,
+    "copyId": 14,
+    "bookId": 3,
+    "memberId": 4,
+    "branchId": 1,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 640,
+    "loanId": 1288,
+    "copyId": 57,
+    "bookId": 12,
+    "memberId": 4,
+    "branchId": 2,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 641,
+    "loanId": 1290,
+    "copyId": 191,
+    "bookId": 39,
+    "memberId": 12,
+    "branchId": 2,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 642,
+    "loanId": 1292,
+    "copyId": 1,
+    "bookId": 1,
+    "memberId": 11,
+    "branchId": 2,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 643,
+    "loanId": 1294,
+    "copyId": 2,
+    "bookId": 1,
+    "memberId": 7,
+    "branchId": 2,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 644,
+    "loanId": 1296,
+    "copyId": 139,
+    "bookId": 28,
+    "memberId": 7,
+    "branchId": 4,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 645,
     "loanId": 1297,
     "copyId": 203,
     "bookId": 41,
@@ -6350,7 +6450,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 636,
+    "walletEntryId": 646,
     "loanId": 1301,
     "copyId": 124,
     "bookId": 25,
@@ -6360,7 +6460,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 637,
+    "walletEntryId": 647,
     "loanId": 1302,
     "copyId": 97,
     "bookId": 20,
@@ -6370,7 +6470,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 638,
+    "walletEntryId": 648,
     "loanId": 1304,
     "copyId": 72,
     "bookId": 15,
@@ -6380,7 +6480,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 639,
+    "walletEntryId": 649,
     "loanId": 1306,
     "copyId": 180,
     "bookId": 36,
@@ -6390,7 +6490,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 640,
+    "walletEntryId": 650,
     "loanId": 1308,
     "copyId": 114,
     "bookId": 23,
@@ -6400,7 +6500,17 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 641,
+    "walletEntryId": 651,
+    "loanId": 1309,
+    "copyId": 198,
+    "bookId": 40,
+    "memberId": 1,
+    "branchId": 2,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 652,
     "loanId": 1310,
     "copyId": 81,
     "bookId": 17,
@@ -6410,7 +6520,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 642,
+    "walletEntryId": 653,
     "loanId": 1312,
     "copyId": 140,
     "bookId": 28,
@@ -6420,7 +6530,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 643,
+    "walletEntryId": 654,
     "loanId": 1313,
     "copyId": 102,
     "bookId": 21,
@@ -6430,7 +6540,17 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 644,
+    "walletEntryId": 655,
+    "loanId": 1317,
+    "copyId": 182,
+    "bookId": 37,
+    "memberId": 15,
+    "branchId": 4,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 656,
     "loanId": 1318,
     "copyId": 96,
     "bookId": 20,
@@ -6440,7 +6560,17 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 645,
+    "walletEntryId": 657,
+    "loanId": 1321,
+    "copyId": 21,
+    "bookId": 5,
+    "memberId": 3,
+    "branchId": 2,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 658,
     "loanId": 1322,
     "copyId": 211,
     "bookId": 43,
@@ -6450,7 +6580,37 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 646,
+    "walletEntryId": 659,
+    "loanId": 1323,
+    "copyId": 228,
+    "bookId": 46,
+    "memberId": 14,
+    "branchId": 4,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 660,
+    "loanId": 1324,
+    "copyId": 109,
+    "bookId": 22,
+    "memberId": 14,
+    "branchId": 4,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 661,
+    "loanId": 1326,
+    "copyId": 98,
+    "bookId": 20,
+    "memberId": 14,
+    "branchId": 5,
+    "fineAmount": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 662,
     "loanId": 1329,
     "copyId": 223,
     "bookId": 45,
@@ -6460,7 +6620,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 647,
+    "walletEntryId": 663,
     "loanId": 1332,
     "copyId": 64,
     "bookId": 13,
@@ -6470,7 +6630,7 @@
     "date": "2026-12-18"
   },
   {
-    "walletEntryId": 648,
+    "walletEntryId": 664,
     "loanId": 1337,
     "copyId": 101,
     "bookId": 21,
@@ -6478,5 +6638,115 @@
     "branchId": 1,
     "fineAmount": 1,
     "date": "2026-12-18"
+  },
+  {
+    "walletEntryId": 665,
+    "loanId": 1342,
+    "copyId": 247,
+    "bookId": 50,
+    "memberId": 7,
+    "branchId": 1,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 666,
+    "loanId": 1344,
+    "copyId": 200,
+    "bookId": 40,
+    "memberId": 7,
+    "branchId": 4,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 667,
+    "loanId": 1348,
+    "copyId": 52,
+    "bookId": 11,
+    "memberId": 1,
+    "branchId": 1,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 668,
+    "loanId": 1351,
+    "copyId": 238,
+    "bookId": 48,
+    "memberId": 1,
+    "branchId": 4,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 669,
+    "loanId": 1354,
+    "copyId": 43,
+    "bookId": 9,
+    "memberId": 5,
+    "branchId": 2,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 670,
+    "loanId": 1358,
+    "copyId": 181,
+    "bookId": 37,
+    "memberId": 9,
+    "branchId": 5,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 671,
+    "loanId": 1360,
+    "copyId": 173,
+    "bookId": 35,
+    "memberId": 16,
+    "branchId": 2,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 672,
+    "loanId": 1365,
+    "copyId": 202,
+    "bookId": 41,
+    "memberId": 2,
+    "branchId": 3,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 673,
+    "loanId": 1373,
+    "copyId": 154,
+    "bookId": 31,
+    "memberId": 10,
+    "branchId": 4,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 674,
+    "loanId": 1382,
+    "copyId": 22,
+    "bookId": 5,
+    "memberId": 19,
+    "branchId": 4,
+    "fineAmount": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "walletEntryId": 675,
+    "loanId": 1393,
+    "copyId": 224,
+    "bookId": 45,
+    "memberId": 14,
+    "branchId": 5,
+    "fineAmount": 1,
+    "date": "2026-12-19"
   }
 ]
