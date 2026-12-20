@@ -90,7 +90,7 @@
   {
     "copyId": 13,
     "bookId": 3,
-    "branchId": 1,
+    "branchId": 2,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -186,7 +186,7 @@
   {
     "copyId": 26,
     "bookId": 6,
-    "branchId": 2,
+    "branchId": 5,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -283,7 +283,7 @@
     "copyId": 43,
     "bookId": 9,
     "branchId": 2,
-    "status": "AVAILABLE",
+    "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
   },
@@ -426,7 +426,7 @@
   {
     "copyId": 61,
     "bookId": 13,
-    "branchId": 4,
+    "branchId": 3,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -466,7 +466,7 @@
   {
     "copyId": 66,
     "bookId": 14,
-    "branchId": 5,
+    "branchId": 3,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -482,8 +482,8 @@
   {
     "copyId": 68,
     "bookId": 14,
-    "branchId": 3,
-    "status": "ISSUED",
+    "branchId": 2,
+    "status": "AVAILABLE",
     "lostDate": null,
     "stolenDate": null
   },
@@ -538,7 +538,7 @@
   {
     "copyId": 76,
     "bookId": 16,
-    "branchId": 3,
+    "branchId": 1,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -594,8 +594,8 @@
   {
     "copyId": 83,
     "bookId": 17,
-    "branchId": 5,
-    "status": "ISSUED",
+    "branchId": 2,
+    "status": "AVAILABLE",
     "lostDate": null,
     "stolenDate": null
   },
@@ -698,7 +698,7 @@
   {
     "copyId": 97,
     "bookId": 20,
-    "branchId": 5,
+    "branchId": 1,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -795,7 +795,7 @@
     "copyId": 109,
     "bookId": 22,
     "branchId": 4,
-    "status": "AVAILABLE",
+    "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
   },
@@ -898,15 +898,15 @@
   {
     "copyId": 122,
     "bookId": 25,
-    "branchId": 5,
-    "status": "ISSUED",
+    "branchId": 4,
+    "status": "AVAILABLE",
     "lostDate": null,
     "stolenDate": null
   },
   {
     "copyId": 123,
     "bookId": 25,
-    "branchId": 1,
+    "branchId": 2,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -922,7 +922,7 @@
   {
     "copyId": 125,
     "bookId": 25,
-    "branchId": 3,
+    "branchId": 5,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -994,8 +994,8 @@
   {
     "copyId": 134,
     "bookId": 27,
-    "branchId": 3,
-    "status": "ISSUED",
+    "branchId": 2,
+    "status": "AVAILABLE",
     "lostDate": null,
     "stolenDate": null
   },
@@ -1027,7 +1027,7 @@
     "copyId": 138,
     "bookId": 28,
     "branchId": 2,
-    "status": "ISSUED",
+    "status": "AVAILABLE",
     "lostDate": null,
     "stolenDate": null
   },
@@ -1114,7 +1114,7 @@
   {
     "copyId": 149,
     "bookId": 30,
-    "branchId": 1,
+    "branchId": 5,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1178,7 +1178,7 @@
   {
     "copyId": 157,
     "bookId": 32,
-    "branchId": 4,
+    "branchId": 3,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1210,8 +1210,8 @@
   {
     "copyId": 161,
     "bookId": 33,
-    "branchId": 1,
-    "status": "ISSUED",
+    "branchId": 2,
+    "status": "AVAILABLE",
     "lostDate": null,
     "stolenDate": null
   },
@@ -1274,7 +1274,7 @@
   {
     "copyId": 169,
     "bookId": 34,
-    "branchId": 5,
+    "branchId": 1,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1299,7 +1299,7 @@
     "copyId": 172,
     "bookId": 35,
     "branchId": 2,
-    "status": "AVAILABLE",
+    "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
   },
@@ -1379,14 +1379,14 @@
     "copyId": 182,
     "bookId": 37,
     "branchId": 4,
-    "status": "AVAILABLE",
+    "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
   },
   {
     "copyId": 183,
     "bookId": 37,
-    "branchId": 4,
+    "branchId": 1,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1426,8 +1426,8 @@
   {
     "copyId": 188,
     "bookId": 38,
-    "branchId": 4,
-    "status": "ISSUED",
+    "branchId": 2,
+    "status": "AVAILABLE",
     "lostDate": null,
     "stolenDate": null
   },
@@ -1451,7 +1451,7 @@
     "copyId": 191,
     "bookId": 39,
     "branchId": 4,
-    "status": "AVAILABLE",
+    "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
   },
@@ -1482,7 +1482,7 @@
   {
     "copyId": 195,
     "bookId": 39,
-    "branchId": 1,
+    "branchId": 4,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1650,7 +1650,7 @@
   {
     "copyId": 216,
     "bookId": 44,
-    "branchId": 4,
+    "branchId": 1,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1674,7 +1674,7 @@
   {
     "copyId": 219,
     "bookId": 44,
-    "branchId": 5,
+    "branchId": 4,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1698,7 +1698,7 @@
   {
     "copyId": 222,
     "bookId": 45,
-    "branchId": 2,
+    "branchId": 3,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1778,7 +1778,7 @@
   {
     "copyId": 232,
     "bookId": 47,
-    "branchId": 4,
+    "branchId": 1,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1802,7 +1802,7 @@
   {
     "copyId": 235,
     "bookId": 47,
-    "branchId": 5,
+    "branchId": 2,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
@@ -1826,7 +1826,7 @@
   {
     "copyId": 238,
     "bookId": 48,
-    "branchId": 4,
+    "branchId": 2,
     "status": "ISSUED",
     "lostDate": null,
     "stolenDate": null
