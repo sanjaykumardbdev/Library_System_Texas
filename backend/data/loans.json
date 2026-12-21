@@ -18104,11 +18104,11 @@
     "copyId": 177,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 1,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 1,
+    "fine": 2
   },
   {
     "loanId": 1406,
@@ -18344,11 +18344,11 @@
     "copyId": 49,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 3,
+    "fine": 2
   },
   {
     "loanId": 1426,
@@ -18368,11 +18368,11 @@
     "copyId": 156,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 3,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 5,
+    "fine": 2
   },
   {
     "loanId": 1428,
@@ -18440,11 +18440,11 @@
     "copyId": 74,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 3,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 3,
+    "fine": 2
   },
   {
     "loanId": 1434,
@@ -18452,11 +18452,11 @@
     "copyId": 249,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 3,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 3,
+    "fine": 2
   },
   {
     "loanId": 1435,
@@ -18488,11 +18488,11 @@
     "copyId": 204,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 3,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 1,
+    "fine": 2
   },
   {
     "loanId": 1438,
@@ -18584,11 +18584,11 @@
     "copyId": 141,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 4,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 5,
+    "fine": 2
   },
   {
     "loanId": 1446,
@@ -18620,11 +18620,11 @@
     "copyId": 184,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 4,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 4,
+    "fine": 2
   },
   {
     "loanId": 1449,
@@ -18692,11 +18692,11 @@
     "copyId": 121,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 5,
+    "fine": 2
   },
   {
     "loanId": 1455,
@@ -18728,11 +18728,11 @@
     "copyId": 23,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 2,
+    "fine": 2
   },
   {
     "loanId": 1458,
@@ -18752,11 +18752,11 @@
     "copyId": 129,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 2,
+    "fine": 2
   },
   {
     "loanId": 1460,
@@ -18764,11 +18764,11 @@
     "copyId": 84,
     "loanDate": "2026-12-12",
     "dueDate": "2026-12-19",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 5,
+    "fine": 2
   },
   {
     "loanId": 1461,
@@ -18824,11 +18824,11 @@
     "copyId": 32,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 1,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 1,
+    "fine": 1
   },
   {
     "loanId": 1466,
@@ -18872,11 +18872,11 @@
     "copyId": 55,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 1,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 1,
+    "fine": 1
   },
   {
     "loanId": 1470,
@@ -18980,11 +18980,11 @@
     "copyId": 215,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 1,
+    "fine": 1
   },
   {
     "loanId": 1479,
@@ -18992,11 +18992,11 @@
     "copyId": 7,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 2,
+    "fine": 1
   },
   {
     "loanId": 1480,
@@ -19004,11 +19004,11 @@
     "copyId": 151,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 2,
+    "fine": 1
   },
   {
     "loanId": 1481,
@@ -19040,11 +19040,11 @@
     "copyId": 128,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 4,
+    "fine": 1
   },
   {
     "loanId": 1484,
@@ -19184,11 +19184,11 @@
     "copyId": 3,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 3,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 3,
+    "fine": 1
   },
   {
     "loanId": 1496,
@@ -19196,11 +19196,11 @@
     "copyId": 17,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 3,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 3,
+    "fine": 1
   },
   {
     "loanId": 1497,
@@ -19208,11 +19208,11 @@
     "copyId": 39,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 3,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 2,
+    "fine": 1
   },
   {
     "loanId": 1498,
@@ -19220,11 +19220,11 @@
     "copyId": 119,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 3,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 3,
+    "fine": 1
   },
   {
     "loanId": 1499,
@@ -19268,11 +19268,11 @@
     "copyId": 199,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 4,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 3,
+    "fine": 1
   },
   {
     "loanId": 1503,
@@ -19328,11 +19328,11 @@
     "copyId": 108,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 4,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 5,
+    "fine": 1
   },
   {
     "loanId": 1508,
@@ -19424,11 +19424,11 @@
     "copyId": 201,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 5,
+    "fine": 1
   },
   {
     "loanId": 1516,
@@ -19484,11 +19484,11 @@
     "copyId": 38,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 5,
+    "fine": 1
   },
   {
     "loanId": 1521,
@@ -19496,11 +19496,11 @@
     "copyId": 193,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 5,
+    "fine": 1
   },
   {
     "loanId": 1522,
@@ -19508,11 +19508,11 @@
     "copyId": 130,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 4,
+    "fine": 1
   },
   {
     "loanId": 1523,
@@ -19544,11 +19544,11 @@
     "copyId": 15,
     "loanDate": "2026-12-13",
     "dueDate": "2026-12-20",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
-    "fine": 0
+    "returnBranchId": 1,
+    "fine": 1
   },
   {
     "loanId": 1526,
@@ -22256,10 +22256,10 @@
     "copyId": 52,
     "loanDate": "2026-12-19",
     "dueDate": "2026-12-26",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 1,
-    "returnBranchId": 0,
+    "returnBranchId": 5,
     "fine": 0
   },
   {
@@ -22364,10 +22364,10 @@
     "copyId": 6,
     "loanDate": "2026-12-19",
     "dueDate": "2026-12-26",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
+    "returnBranchId": 5,
     "fine": 0
   },
   {
@@ -22376,10 +22376,10 @@
     "copyId": 21,
     "loanDate": "2026-12-19",
     "dueDate": "2026-12-26",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
+    "returnBranchId": 3,
     "fine": 0
   },
   {
@@ -22484,10 +22484,10 @@
     "copyId": 22,
     "loanDate": "2026-12-19",
     "dueDate": "2026-12-26",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 4,
-    "returnBranchId": 0,
+    "returnBranchId": 4,
     "fine": 0
   },
   {
@@ -22616,10 +22616,10 @@
     "copyId": 181,
     "loanDate": "2026-12-19",
     "dueDate": "2026-12-26",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
+    "returnBranchId": 5,
     "fine": 0
   },
   {
@@ -22652,10 +22652,10 @@
     "copyId": 214,
     "loanDate": "2026-12-19",
     "dueDate": "2026-12-26",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 5,
-    "returnBranchId": 0,
+    "returnBranchId": 5,
     "fine": 0
   },
   {
@@ -22856,10 +22856,10 @@
     "copyId": 238,
     "loanDate": "2026-12-20",
     "dueDate": "2026-12-27",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
+    "returnBranchId": 3,
     "fine": 0
   },
   {
@@ -22892,10 +22892,10 @@
     "copyId": 13,
     "loanDate": "2026-12-20",
     "dueDate": "2026-12-27",
-    "returnDate": null,
-    "status": "ISSUED",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
     "borrowBranchId": 2,
-    "returnBranchId": 0,
+    "returnBranchId": 3,
     "fine": 0
   },
   {
@@ -23172,6 +23172,678 @@
     "status": "RETURNED",
     "borrowBranchId": 5,
     "returnBranchId": 2,
+    "fine": 0
+  },
+  {
+    "loanId": 1828,
+    "memberId": 6,
+    "copyId": 215,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 1,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1829,
+    "memberId": 6,
+    "copyId": 204,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 1,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1830,
+    "memberId": 12,
+    "copyId": 177,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 1,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1831,
+    "memberId": 12,
+    "copyId": 32,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 1,
+    "returnBranchId": 1,
+    "fine": 0
+  },
+  {
+    "loanId": 1832,
+    "memberId": 2,
+    "copyId": 32,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 1,
+    "returnBranchId": 4,
+    "fine": 0
+  },
+  {
+    "loanId": 1833,
+    "memberId": 2,
+    "copyId": 55,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 1,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1834,
+    "memberId": 2,
+    "copyId": 15,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 1,
+    "returnBranchId": 2,
+    "fine": 0
+  },
+  {
+    "loanId": 1835,
+    "memberId": 5,
+    "copyId": 39,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 2,
+    "returnBranchId": 1,
+    "fine": 0
+  },
+  {
+    "loanId": 1836,
+    "memberId": 5,
+    "copyId": 188,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 2,
+    "returnBranchId": 2,
+    "fine": 0
+  },
+  {
+    "loanId": 1837,
+    "memberId": 5,
+    "copyId": 7,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 2,
+    "returnBranchId": 2,
+    "fine": 0
+  },
+  {
+    "loanId": 1838,
+    "memberId": 17,
+    "copyId": 138,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 2,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1839,
+    "memberId": 17,
+    "copyId": 23,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 2,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1840,
+    "memberId": 17,
+    "copyId": 134,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 2,
+    "returnBranchId": 4,
+    "fine": 0
+  },
+  {
+    "loanId": 1841,
+    "memberId": 3,
+    "copyId": 151,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 2,
+    "returnBranchId": 2,
+    "fine": 0
+  },
+  {
+    "loanId": 1842,
+    "memberId": 3,
+    "copyId": 15,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 2,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1843,
+    "memberId": 18,
+    "copyId": 7,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 2,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1844,
+    "memberId": 18,
+    "copyId": 83,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 2,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1845,
+    "memberId": 18,
+    "copyId": 129,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 2,
+    "returnBranchId": 3,
+    "fine": 0
+  },
+  {
+    "loanId": 1846,
+    "memberId": 10,
+    "copyId": 151,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 2,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1847,
+    "memberId": 10,
+    "copyId": 1,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 2,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1848,
+    "memberId": 10,
+    "copyId": 188,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 2,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1849,
+    "memberId": 10,
+    "copyId": 119,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 3,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1850,
+    "memberId": 10,
+    "copyId": 13,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 3,
+    "returnBranchId": 3,
+    "fine": 0
+  },
+  {
+    "loanId": 1851,
+    "memberId": 20,
+    "copyId": 249,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 3,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1852,
+    "memberId": 20,
+    "copyId": 21,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 3,
+    "returnBranchId": 5,
+    "fine": 0
+  },
+  {
+    "loanId": 1853,
+    "memberId": 20,
+    "copyId": 129,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 3,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1854,
+    "memberId": 1,
+    "copyId": 199,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 3,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1855,
+    "memberId": 1,
+    "copyId": 238,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 3,
+    "returnBranchId": 4,
+    "fine": 0
+  },
+  {
+    "loanId": 1856,
+    "memberId": 1,
+    "copyId": 13,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 3,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1857,
+    "memberId": 4,
+    "copyId": 49,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 3,
+    "returnBranchId": 3,
+    "fine": 0
+  },
+  {
+    "loanId": 1858,
+    "memberId": 4,
+    "copyId": 17,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 3,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1859,
+    "memberId": 11,
+    "copyId": 49,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 3,
+    "returnBranchId": 4,
+    "fine": 0
+  },
+  {
+    "loanId": 1860,
+    "memberId": 11,
+    "copyId": 3,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 3,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1861,
+    "memberId": 11,
+    "copyId": 74,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 3,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1862,
+    "memberId": 11,
+    "copyId": 22,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1863,
+    "memberId": 11,
+    "copyId": 134,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1864,
+    "memberId": 11,
+    "copyId": 122,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1865,
+    "memberId": 19,
+    "copyId": 32,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1866,
+    "memberId": 19,
+    "copyId": 128,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1867,
+    "memberId": 9,
+    "copyId": 49,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1868,
+    "memberId": 9,
+    "copyId": 238,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1869,
+    "memberId": 14,
+    "copyId": 130,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1870,
+    "memberId": 14,
+    "copyId": 184,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 4,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1871,
+    "memberId": 15,
+    "copyId": 21,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1872,
+    "memberId": 15,
+    "copyId": 181,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1873,
+    "memberId": 15,
+    "copyId": 52,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 5,
+    "returnBranchId": 1,
+    "fine": 0
+  },
+  {
+    "loanId": 1874,
+    "memberId": 16,
+    "copyId": 108,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 5,
+    "returnBranchId": 5,
+    "fine": 0
+  },
+  {
+    "loanId": 1875,
+    "memberId": 16,
+    "copyId": 84,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 5,
+    "returnBranchId": 5,
+    "fine": 0
+  },
+  {
+    "loanId": 1876,
+    "memberId": 16,
+    "copyId": 214,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1877,
+    "memberId": 8,
+    "copyId": 201,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1878,
+    "memberId": 8,
+    "copyId": 141,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1879,
+    "memberId": 13,
+    "copyId": 193,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": "2026-12-21",
+    "status": "RETURNED",
+    "borrowBranchId": 5,
+    "returnBranchId": 5,
+    "fine": 0
+  },
+  {
+    "loanId": 1880,
+    "memberId": 13,
+    "copyId": 156,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1881,
+    "memberId": 6,
+    "copyId": 84,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1882,
+    "memberId": 6,
+    "copyId": 108,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
+    "fine": 0
+  },
+  {
+    "loanId": 1883,
+    "memberId": 6,
+    "copyId": 38,
+    "loanDate": "2026-12-21",
+    "dueDate": "2026-12-28",
+    "returnDate": null,
+    "status": "ISSUED",
+    "borrowBranchId": 5,
+    "returnBranchId": 0,
     "fine": 0
   }
 ]
