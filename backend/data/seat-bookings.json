@@ -11008,5 +11008,255 @@
     "startTime": "13:00",
     "durationHours": 2,
     "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1103,
+    "memberId": 7,
+    "seatId": 14,
+    "branchId": 1,
+    "date": "2026-12-23",
+    "startTime": "11:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1104,
+    "memberId": 19,
+    "seatId": 6,
+    "branchId": 1,
+    "date": "2026-12-23",
+    "startTime": "16:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1105,
+    "memberId": 13,
+    "seatId": 41,
+    "branchId": 1,
+    "date": "2026-12-23",
+    "startTime": "15:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1106,
+    "memberId": 8,
+    "seatId": 9,
+    "branchId": 1,
+    "date": "2026-12-23",
+    "startTime": "10:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1107,
+    "memberId": 3,
+    "seatId": 29,
+    "branchId": 1,
+    "date": "2026-12-23",
+    "startTime": "11:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1108,
+    "memberId": 3,
+    "seatId": 99,
+    "branchId": 2,
+    "date": "2026-12-23",
+    "startTime": "16:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1109,
+    "memberId": 4,
+    "seatId": 88,
+    "branchId": 2,
+    "date": "2026-12-23",
+    "startTime": "11:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1110,
+    "memberId": 6,
+    "seatId": 89,
+    "branchId": 2,
+    "date": "2026-12-23",
+    "startTime": "17:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1111,
+    "memberId": 10,
+    "seatId": 100,
+    "branchId": 2,
+    "date": "2026-12-23",
+    "startTime": "11:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1112,
+    "memberId": 14,
+    "seatId": 103,
+    "branchId": 2,
+    "date": "2026-12-23",
+    "startTime": "17:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1113,
+    "memberId": 14,
+    "seatId": 149,
+    "branchId": 3,
+    "date": "2026-12-23",
+    "startTime": "15:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1114,
+    "memberId": 16,
+    "seatId": 163,
+    "branchId": 3,
+    "date": "2026-12-23",
+    "startTime": "14:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1115,
+    "memberId": 20,
+    "seatId": 156,
+    "branchId": 3,
+    "date": "2026-12-23",
+    "startTime": "14:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1116,
+    "memberId": 1,
+    "seatId": 152,
+    "branchId": 3,
+    "date": "2026-12-23",
+    "startTime": "11:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1117,
+    "memberId": 17,
+    "seatId": 176,
+    "branchId": 3,
+    "date": "2026-12-23",
+    "startTime": "14:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1118,
+    "memberId": 17,
+    "seatId": 247,
+    "branchId": 4,
+    "date": "2026-12-23",
+    "startTime": "17:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1119,
+    "memberId": 15,
+    "seatId": 211,
+    "branchId": 4,
+    "date": "2026-12-23",
+    "startTime": "09:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1120,
+    "memberId": 11,
+    "seatId": 239,
+    "branchId": 4,
+    "date": "2026-12-23",
+    "startTime": "11:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1121,
+    "memberId": 18,
+    "seatId": 243,
+    "branchId": 4,
+    "date": "2026-12-23",
+    "startTime": "18:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1122,
+    "memberId": 9,
+    "seatId": 229,
+    "branchId": 4,
+    "date": "2026-12-23",
+    "startTime": "09:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1123,
+    "memberId": 9,
+    "seatId": 304,
+    "branchId": 5,
+    "date": "2026-12-23",
+    "startTime": "16:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1124,
+    "memberId": 5,
+    "seatId": 294,
+    "branchId": 5,
+    "date": "2026-12-23",
+    "startTime": "13:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1125,
+    "memberId": 12,
+    "seatId": 310,
+    "branchId": 5,
+    "date": "2026-12-23",
+    "startTime": "18:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1126,
+    "memberId": 2,
+    "seatId": 328,
+    "branchId": 5,
+    "date": "2026-12-23",
+    "startTime": "10:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
+  },
+  {
+    "bookingId": 1127,
+    "memberId": 7,
+    "seatId": 308,
+    "branchId": 5,
+    "date": "2026-12-23",
+    "startTime": "11:00",
+    "durationHours": 2,
+    "status": "ACTIVE"
   }
 ]
